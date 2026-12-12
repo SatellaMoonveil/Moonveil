@@ -1,5 +1,5 @@
 let storiesData = [];
-let loadedStoryChapters = {}; // Caché en memoria de los capítulos descargados
+let loadedStoryChapters = {};
 let currentUnit = null;
 let currentChar = null;
 let currentCategory = "All";
@@ -27,10 +27,10 @@ function updateThemeButton(theme) {
   themeToggle.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
 }
 
-// 2. CARGAR ÍNDICE DE HISTORIAS DESDE stories.json
+// 2. CARGAR ÍNDICE DE HISTORIAS DESDE stories.json (sin caché antigua)
 async function initArchive() {
   try {
-    const res = await fetch("stories.json");
+    const res = await fetch(`stories.json?v=${Date.now()}`);
     storiesData = await res.json();
     renderLatestUpdate();
     renderArchive();
@@ -236,7 +236,7 @@ rulesModal.addEventListener("click", (e) => {
   if (e.target === rulesModal) rulesModal.hidden = true;
 });
 
-// 9. LECTOR DE CAPÍTULOS ESTILO CHAT / WIKI (CON CARGA BAJO DEMANDA)
+// 9. LECTOR DE CAPÍTULOS ESTILO CHAT / WIKI (CON CARGA SIN CACHÉ)
 const readerModal = document.getElementById("readerModal");
 const readerContent = document.getElementById("readerContent");
 
@@ -250,11 +250,10 @@ async function openReader(storyId, chapterIndex) {
   readerContent.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px 0;">Loading chapter... ☾</p>`;
   readerModal.hidden = false;
 
-  // Si aún no hemos descargado el archivo de capítulos de esta historia, lo pedimos ahora
   if (!loadedStoryChapters[storyId]) {
     try {
       const filePath = activeStory.file || `chapters/${storyId}.json`;
-      const res = await fetch(filePath);
+      const res = await fetch(`${filePath}?v=${Date.now()}`);
       if (!res.ok) throw new Error("Chapter file not found");
       loadedStoryChapters[storyId] = await res.json();
     } catch (err) {
