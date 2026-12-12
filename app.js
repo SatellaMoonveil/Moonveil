@@ -1,311 +1,333 @@
-let allStories = [];
-let selectedUnit = null;
-let selectedChar = null;
-let selectedCategory = "All";
+let storiesData = [];
+let currentUnit = null;
+let currentChar = null;
+let currentCategory = "All";
 let searchQuery = "";
-let viewMode = "compare"; // "compare" o "en-only"
+
 let activeStory = null;
 let activeChapterIndex = 0;
 
-// Elementos del DOM
-const htmlEl = document.documentElement;
-const themeToggle = document.getElementById("themeToggle");
-const searchInput = document.getElementById("searchInput");
-const clearSearch = document.getElementById("clearSearch");
-const unitButtons = document.querySelectorAll(".unit-btn");
-const characterDrawer = document.getElementById("characterDrawer");
-const charGrids = document.querySelectorAll(".char-grid");
-const selectedUnitLabel = document.getElementById("selectedUnitLabel");
-const charButtons = document.querySelectorAll(".char-btn");
-const clearFiltersBtn = document.getElementById("clearFiltersBtn");
-const categoryButtons = document.querySelectorAll(".pill");
-const archiveList = document.getElementById("archiveList");
-const storyCount = document.getElementById("storyCount");
-const latestCard = document.getElementById("latestCard");
-
-// Modales
-const rulesModal = document.getElementById("rulesModal");
-const openRulesBtn = document.getElementById("openRulesBtn");
-const closeRulesBtn = document.getElementById("closeRulesBtn");
-const readerModal = document.getElementById("readerModal");
-const closeReaderBtn = document.getElementById("closeReaderBtn");
-const readerStoryTitle = document.getElementById("readerStoryTitle");
-const readerChapterTitle = document.getElementById("readerChapterTitle");
-const readerContent = document.getElementById("readerContent");
-const modeButtons = document.querySelectorAll(".mode-btn");
-const prevChapterBtn = document.getElementById("prevChapterBtn");
-const nextChapterBtn = document.getElementById("nextChapterBtn");
-
 // 1. TEMA CLARO / OSCURO
-const savedTheme = localStorage.getItem("satella-theme") || "dark";
-setTheme(savedTheme);
+const themeToggle = document.getElementById("themeToggle");
+const htmlEl = document.documentElement;
 
-function setTheme(theme) {
-  htmlEl.setAttribute("data-theme", theme);
-  localStorage.setItem("satella-theme", theme);
+const savedTheme = localStorage.getItem("satella_theme") || "dark";
+htmlEl.setAttribute("data-theme", savedTheme);
+updateThemeButton(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  htmlEl.setAttribute("data-theme", nextTheme);
+  localStorage.setItem("satella_theme", nextTheme);
+  updateThemeButton(nextTheme);
+});
+
+function updateThemeButton(theme) {
   themeToggle.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
 }
 
-themeToggle.addEventListener("click", () => {
-  const current = htmlEl.getAttribute("data-theme");
-  setTheme(current === "dark" ? "light" : "dark");
-});
-
 // 2. CARGAR HISTORIAS DESDE stories.json
-async function loadStories() {
+async function initArchive() {
   try {
     const res = await fetch("stories.json");
-    allStories = await res.json();
+    storiesData = await res.json();
     renderLatestUpdate();
     renderArchive();
   } catch (err) {
-    archiveList.innerHTML = `<div class="card"><p>No stories found yet. Add your first story in <code>stories.json</code>!</p></div>`;
+    document.getElementById("archiveList").innerHTML =
+      `<p style="color:var(--text-muted); text-align:center;">No stories loaded yet. Check stories.json!</p>`;
   }
 }
 
 // 3. TARJETA DE ÚLTIMA ACTUALIZACIÓN
 function renderLatestUpdate() {
-  const latest = allStories.find(s => s.isLatest) || allStories[0];
-  if (!latest) return;
+  const latestStory = storiesData.find((s) => s.isLatest) || storiesData[0];
+  const latestCard = document.getElementById("latestCard");
+  if (!latestStory || !latestStory.chapters.length) {
+    document.getElementById("latestUpdateSection").hidden = true;
+    return;
+  }
 
-  const latestChapIdx = latest.chapters.length - 1;
-  const latestChap = latest.chapters[latestChapIdx];
+  const lastChapIndex = latestStory.chapters.length - 1;
+  const lastChap = latestStory.chapters[lastChapIndex];
 
   latestCard.innerHTML = `
     <div class="latest-info">
       <span class="section-label">LATEST UPDATE ✦</span>
-      <h3>${latest.title}</h3>
-      <div class="latest-chapter">${latestChap.title}</div>
-      <div class="latest-chars">Featuring: ${latest.characters.join(", ")}</div>
-      <button class="latest-link" id="openLatestBtn">View latest chapter →</button>
+      <h3>${latestStory.title}</h3>
+      <div class="latest-chapter">${lastChap.title}</div>
+      <div class="latest-chars">Featuring: ${latestStory.characters.join(", ")}</div>
+      <button class="latest-link" onclick="openReader('${latestStory.id}', ${lastChapIndex})">
+        View latest chapter →
+      </button>
     </div>
-    <img class="latest-banner" src="${latest.banner}" alt="${latest.title}" onerror="this.style.display='none'" />
+    ${latestStory.banner ? `<img class="latest-banner" src="${latestStory.banner}" alt="${latestStory.title}" onerror="this.style.display='none'">` : ""}
   `;
-
-  document.getElementById("openLatestBtn").addEventListener("click", () => {
-    openReader(latest, latestChapIdx);
-  });
 }
 
-// 4. FILTROS POR UNIDAD Y PERSONAJE
-unitButtons.forEach(btn => {
+// 4. FILTROS DE UNIDAD Y PERSONAJE
+const unitButtons = document.querySelectorAll(".unit-btn");
+const characterDrawer = document.getElementById("characterDrawer");
+const charGrids = document.querySelectorAll(".char-grid");
+const charButtons = document.querySelectorAll(".char-btn");
+const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+const selectedUnitLabel = document.getElementById("selectedUnitLabel");
+
+unitButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     const unit = btn.dataset.unit;
-    if (selectedUnit === unit) {
-      selectedUnit = null;
-      selectedChar = null;
-    } else {
-      selectedUnit = unit;
-      selectedChar = null;
+
+    if (currentUnit === unit) {
+      resetAllFilters();
+      return;
     }
-    updateFilterUI();
-    renderArchive();
-  });
-});
 
-charButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    const char = btn.dataset.char;
-    selectedChar = selectedChar === char ? null : char;
-    updateFilterUI();
-    renderArchive();
-  });
-});
+    currentUnit = unit;
+    currentChar = null;
 
-clearFiltersBtn.addEventListener("click", () => {
-  selectedUnit = null;
-  selectedChar = null;
-  selectedCategory = "All";
-  searchQuery = "";
-  searchInput.value = "";
-  clearSearch.hidden = true;
-  updateFilterUI();
-  renderArchive();
-});
+    unitButtons.forEach((b) => b.classList.toggle("active", b.dataset.unit === unit));
+    charButtons.forEach((b) => b.classList.remove("active"));
 
-function updateFilterUI() {
-  unitButtons.forEach(b => b.classList.toggle("active", b.dataset.unit === selectedUnit));
-  charButtons.forEach(b => b.classList.toggle("active", b.dataset.char === selectedChar));
-  categoryButtons.forEach(b => b.classList.toggle("active", b.dataset.category === selectedCategory));
-
-  if (selectedUnit) {
     characterDrawer.hidden = false;
-    selectedUnitLabel.textContent = `${selectedUnit.toUpperCase()} MEMBERS`;
-    charGrids.forEach(grid => {
-      grid.hidden = grid.dataset.unitChars !== selectedUnit;
+    selectedUnitLabel.textContent = `${unit.toUpperCase()} MEMBERS`;
+    charGrids.forEach((grid) => {
+      grid.hidden = grid.dataset.unitChars !== unit;
     });
-  } else {
-    characterDrawer.hidden = true;
-  }
 
-  clearFiltersBtn.hidden = !(selectedUnit || selectedChar || selectedCategory !== "All" || searchQuery);
+    clearFiltersBtn.hidden = false;
+    renderArchive();
+  });
+});
+
+charButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const charName = btn.dataset.char;
+    currentChar = currentChar === charName ? null : charName;
+    charButtons.forEach((b) => b.classList.toggle("active", b.dataset.char === currentChar));
+    renderArchive();
+  });
+});
+
+clearFiltersBtn.addEventListener("click", resetAllFilters);
+document.getElementById("resetHome").addEventListener("click", (e) => {
+  e.preventDefault();
+  resetAllFilters();
+});
+
+function resetAllFilters() {
+  currentUnit = null;
+  currentChar = null;
+  currentCategory = "All";
+  searchQuery = "";
+  document.getElementById("searchInput").value = "";
+  document.getElementById("clearSearch").hidden = true;
+
+  unitButtons.forEach((b) => b.classList.remove("active"));
+  charButtons.forEach((b) => b.classList.remove("active"));
+  characterDrawer.hidden = true;
+  clearFiltersBtn.hidden = true;
+
+  document.querySelectorAll(".pill").forEach((p) => {
+    p.classList.toggle("active", p.dataset.category === "All");
+  });
+
+  renderArchive();
 }
 
-// 5. BUSCADOR Y CATEGORÍAS
-searchInput.addEventListener("input", e => {
+// 5. PÍLDORAS DE CATEGORÍA
+document.querySelectorAll(".pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    currentCategory = pill.dataset.category;
+    document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+    pill.classList.add("active");
+    renderArchive();
+  });
+});
+
+// 6. BUSCADOR EN TIEMPO REAL
+const searchInput = document.getElementById("searchInput");
+const clearSearch = document.getElementById("clearSearch");
+
+searchInput.addEventListener("input", (e) => {
   searchQuery = e.target.value.trim().toLowerCase();
   clearSearch.hidden = !searchQuery;
-  updateFilterUI();
   renderArchive();
 });
 
 clearSearch.addEventListener("click", () => {
-  searchQuery = "";
   searchInput.value = "";
+  searchQuery = "";
   clearSearch.hidden = true;
-  updateFilterUI();
   renderArchive();
 });
 
-categoryButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    selectedCategory = btn.dataset.category;
-    updateFilterUI();
-    renderArchive();
-  });
-});
-
-// 6. PINTAR LISTA DE HISTORIAS
+// 7. RENDERIZAR LISTA DE HISTORIAS FILTRADAS
 function renderArchive() {
-  const filtered = allStories.filter(story => {
-    const matchCategory = selectedCategory === "All" || story.category === selectedCategory;
-    const matchUnit = !selectedUnit || story.units.includes(selectedUnit);
-    const matchChar = !selectedChar || story.characters.includes(selectedChar);
+  const archiveList = document.getElementById("archiveList");
+  const storyCount = document.getElementById("storyCount");
+
+  const filtered = storiesData.filter((story) => {
+    const matchUnit = !currentUnit || story.unit === currentUnit || (story.units && story.units.includes(currentUnit));
+    const matchChar = !currentChar || story.characters.includes(currentChar);
+    const matchCat = currentCategory === "All" || story.category === currentCategory;
+
     const matchSearch =
       !searchQuery ||
       story.title.toLowerCase().includes(searchQuery) ||
-      story.characters.some(c => c.toLowerCase().includes(searchQuery)) ||
-      story.units.some(u => u.toLowerCase().includes(searchQuery));
+      story.unit.toLowerCase().includes(searchQuery) ||
+      story.characters.some((c) => c.toLowerCase().includes(searchQuery)) ||
+      story.chapters.some((ch) => ch.title.toLowerCase().includes(searchQuery));
 
-    return matchCategory && matchUnit && matchChar && matchSearch;
+    return matchUnit && matchChar && matchCat && matchSearch;
   });
 
   storyCount.textContent = `${filtered.length} ${filtered.length === 1 ? "story" : "stories"}`;
 
-  if (filtered.length === 0) {
-    archiveList.innerHTML = `<div class="card"><p>No translations match your current filters.</p></div>`;
+  if (!filtered.length) {
+    archiveList.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">No translations match these filters yet ☾</div>`;
     return;
   }
 
-  archiveList.innerHTML = "";
-  filtered.forEach(story => {
-    const card = document.createElement("div");
-    card.className = "story-card";
-
-    const chaptersHTML = story.chapters
-      .map((chap, idx) => `<button class="chapter-item" data-idx="${idx}"><span>${chap.title}</span><span>Read →</span></button>`)
-      .join("");
-
-    card.innerHTML = `
-      <div class="story-summary">
-        <div class="story-left">
-          <img class="story-thumb" src="${story.banner}" alt="${story.title}" onerror="this.style.display='none'" />
-          <div>
-            <div class="story-title">${story.title}</div>
-            <div class="story-tag">${story.category} • ${story.units.join(", ")}</div>
+  archiveList.innerHTML = filtered
+    .map((story) => {
+      const chaptersHTML = story.chapters
+        .map(
+          (ch, idx) => `
+          <div class="chapter-item" onclick="openReader('${story.id}', ${idx})">
+            <span>${ch.title}</span>
+            <span style="color:var(--accent);">Read →</span>
           </div>
-        </div>
-        <span class="chevron">▾</span>
-      </div>
-      <div class="chapter-list" hidden>
-        ${chaptersHTML}
-      </div>
-    `;
+        `
+        )
+        .join("");
 
-    const summary = card.querySelector(".story-summary");
-    const chapList = card.querySelector(".chapter-list");
-    const chevron = card.querySelector(".chevron");
-
-    summary.addEventListener("click", () => {
-      const isHidden = chapList.hidden;
-      chapList.hidden = !isHidden;
-      chevron.textContent = isHidden ? "▴" : "▾";
-    });
-
-    card.querySelectorAll(".chapter-item").forEach(btn => {
-      btn.addEventListener("click", () => {
-        openReader(story, Number(btn.dataset.idx));
-      });
-    });
-
-    archiveList.appendChild(card);
-  });
+      return `
+        <article class="story-card">
+          <div class="story-summary" onclick="toggleStoryChapters('${story.id}')">
+            <div class="story-left">
+              ${story.banner ? `<img class="story-thumb" src="${story.banner}" alt="${story.title}" onerror="this.style.display='none'">` : ""}
+              <div>
+                <div class="story-title">${story.title}</div>
+                <div class="story-tag">${story.category} • ${story.unit}</div>
+              </div>
+            </div>
+            <span style="color:var(--text-muted); font-weight:700;">▾</span>
+          </div>
+          <div class="chapter-list" id="chaps-${story.id}">
+            ${chaptersHTML}
+          </div>
+        </article>
+      `;
+    })
+    .join("");
 }
 
-// 7. LECTOR Y COMPARADOR DE TRADUCCIONES
-function openReader(story, chapterIdx) {
-  activeStory = story;
-  activeChapterIndex = chapterIdx;
-  renderReader();
+function toggleStoryChapters(storyId) {
+  const el = document.getElementById(`chaps-${storyId}`);
+  if (el) el.hidden = !el.hidden;
+}
+
+// 8. MODAL DE REGLAS
+const rulesModal = document.getElementById("rulesModal");
+document.getElementById("openRulesBtn").addEventListener("click", () => (rulesModal.hidden = false));
+document.getElementById("closeRulesBtn").addEventListener("click", () => (rulesModal.hidden = true));
+rulesModal.addEventListener("click", (e) => {
+  if (e.target === rulesModal) rulesModal.hidden = true;
+});
+
+// 9. LECTOR DE CAPÍTULOS ESTILO CHAT / WIKI
+const readerModal = document.getElementById("readerModal");
+const readerContent = document.getElementById("readerContent");
+
+function openReader(storyId, chapterIndex) {
+  activeStory = storiesData.find((s) => s.id === storyId);
+  if (!activeStory) return;
+  activeChapterIndex = chapterIndex;
+  renderChapterReader();
   readerModal.hidden = false;
 }
 
-function renderReader() {
+function renderChapterReader() {
   const chapter = activeStory.chapters[activeChapterIndex];
-  readerStoryTitle.textContent = activeStory.title;
-  readerChapterTitle.textContent = chapter.title;
+  document.getElementById("readerStoryTitle").textContent = `${activeStory.title} • ${activeStory.unit}`;
+  document.getElementById("readerChapterTitle").textContent = chapter.title;
 
-  prevChapterBtn.disabled = activeChapterIndex === 0;
-  nextChapterBtn.disabled = activeChapterIndex === activeStory.chapters.length - 1;
+  document.getElementById("prevChapterBtn").disabled = activeChapterIndex === 0;
+  document.getElementById("nextChapterBtn").disabled = activeChapterIndex === activeStory.chapters.length - 1;
 
-  readerContent.innerHTML = chapter.lines
-    .map(line => {
-      if (viewMode === "en-only") {
+  // Cabecera opcional de escena (Location, Time o captura del juego)
+  let sceneHeaderHTML = "";
+  if (chapter.location || chapter.time || chapter.image) {
+    sceneHeaderHTML = `
+      <div class="scene-meta-box">
+        ${chapter.time ? `<div class="scene-meta-item">🕒 <strong>Time:</strong> ${chapter.time}</div>` : ""}
+        ${chapter.location ? `<div class="scene-meta-item">📍 <strong>Location:</strong> ${chapter.location}</div>` : ""}
+        ${chapter.image ? `<img class="scene-cg" src="${chapter.image}" alt="${chapter.title}" onerror="this.style.display='none'">` : ""}
+      </div>
+    `;
+  }
+
+  // Líneas de diálogo estilo chat con avatar a la izquierda
+  const linesHTML = chapter.lines
+    .map((line) => {
+      if (!line.speaker || line.speaker.toLowerCase() === "narration") {
         return `
-          <div class="dialogue-row">
-            <div class="speaker-name">${line.speaker}</div>
-            <div class="dialogue-cols single-col">
-              <div class="col-en">${line.en}</div>
-            </div>
+          <div class="chat-narration">
+            ${formatParagraphs(line.en)}
           </div>
         `;
       }
+
+      const charFile = line.speaker.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const initials = line.speaker.slice(0, 2).toUpperCase();
+
       return `
-        <div class="dialogue-row">
-          <div class="speaker-name">${line.speaker}</div>
-          <div class="dialogue-cols">
-            <div class="col-jp">${line.jp}</div>
-            <div class="col-en">${line.en}</div>
+        <div class="chat-row">
+          <div class="chat-avatar">
+            <img src="img/chars/${charFile}.webp" alt="${line.speaker}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="chat-avatar-fallback">${initials}</span>
+          </div>
+          <div class="chat-body">
+            <div class="chat-speaker">${line.speaker}</div>
+            <div class="chat-text">
+              ${formatParagraphs(line.en)}
+            </div>
           </div>
         </div>
       `;
     })
     .join("");
 
+  readerContent.innerHTML = sceneHeaderHTML + `<div class="chat-stream">${linesHTML}</div>`;
   readerContent.scrollTop = 0;
 }
 
-modeButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    viewMode = btn.dataset.mode;
-    modeButtons.forEach(b => b.classList.toggle("active", b.dataset.mode === viewMode));
-    renderReader();
-  });
-});
+function formatParagraphs(text) {
+  return text
+    .split("\n")
+    .filter((p) => p.trim() !== "")
+    .map((p) => `<p>${p}</p>`)
+    .join("");
+}
 
-prevChapterBtn.addEventListener("click", () => {
+document.getElementById("prevChapterBtn").addEventListener("click", () => {
   if (activeChapterIndex > 0) {
     activeChapterIndex--;
-    renderReader();
+    renderChapterReader();
   }
 });
 
-nextChapterBtn.addEventListener("click", () => {
+document.getElementById("nextChapterBtn").addEventListener("click", () => {
   if (activeChapterIndex < activeStory.chapters.length - 1) {
     activeChapterIndex++;
-    renderReader();
+    renderChapterReader();
   }
 });
 
-// Controles de cierre de modales
-openRulesBtn.addEventListener("click", () => (rulesModal.hidden = false));
-closeRulesBtn.addEventListener("click", () => (rulesModal.hidden = true));
-closeReaderBtn.addEventListener("click", () => (readerModal.hidden = true));
-
-[rulesModal, readerModal].forEach(modal => {
-  modal.addEventListener("click", e => {
-    if (e.target === modal) modal.hidden = true;
-  });
+document.getElementById("closeReaderBtn").addEventListener("click", () => (readerModal.hidden = true));
+readerModal.addEventListener("click", (e) => {
+  if (e.target === readerModal) readerModal.hidden = true;
 });
 
-loadStories();
+// ARRANCAR
+initArchive();
