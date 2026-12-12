@@ -5,7 +5,7 @@
     "category": "Event",
     "unit": "Midveil",
     "characters": ["Ash"],
-    "banner": "",
+    "banner": "img/banners/NewComerFesAsh.webp",
     "isLatest": true,
     "file": "chapters/newcomer-fest.json",
     "chapters": [
