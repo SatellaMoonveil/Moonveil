@@ -267,6 +267,16 @@ body {
   object-fit: cover;
 }
 
+.unit-avatar img {
+  object-fit: contain;
+  padding: 6px;
+}
+
+.unit-avatar span,
+.char-avatar span {
+  display: none;
+}
+
 .unit-name, .char-btn span:last-child {
   font-size: 0.82rem;
   font-weight: 600;
