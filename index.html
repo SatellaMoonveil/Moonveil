@@ -75,4 +75,178 @@
             <span class="unit-name">UpBeats!</span>
           </button>
 
-          <button class="unit-btn" data-unit="
+          <button class="unit-btn" data-unit="aMazINC">
+            <div class="unit-avatar unit-amazinc">
+              <img src="img/units/amazinc.webp" alt="aMazINC" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <span class="unit-fallback">aM</span>
+            </div>
+            <span class="unit-name">aMazINC</span>
+          </button>
+        </div>
+
+        <!-- CHARACTER SUB-FILTERS (aparecen al seleccionar una unidad) -->
+        <div class="character-drawer" id="characterDrawer" hidden>
+          <div class="drawer-divider"></div>
+          <div class="card-mini-title" id="selectedUnitLabel">UNIT MEMBERS</div>
+
+          <!-- Midveil: Elie, Ash, Rent -->
+          <div class="char-grid" data-unit-chars="Midveil" hidden>
+            <button class="char-btn" data-char="Elie">
+              <div class="char-avatar"><img src="img/chars/elie.webp" alt="Elie" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>EL</span></div>
+              <span>Elie</span>
+            </button>
+            <button class="char-btn" data-char="Ash">
+              <div class="char-avatar"><img src="img/chars/ash.webp" alt="Ash" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>AS</span></div>
+              <span>Ash</span>
+            </button>
+            <button class="char-btn" data-char="Rent">
+              <div class="char-avatar"><img src="img/chars/rent.webp" alt="Rent" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>RE</span></div>
+              <span>Rent</span>
+            </button>
+          </div>
+
+          <!-- Endelore: Lisse, Chan, Nicolas, Sous -->
+          <div class="char-grid" data-unit-chars="Endelore" hidden>
+            <button class="char-btn" data-char="Lisse">
+              <div class="char-avatar"><img src="img/chars/lisse.webp" alt="Lisse" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>LI</span></div>
+              <span>Lisse</span>
+            </button>
+            <button class="char-btn" data-char="Chan">
+              <div class="char-avatar"><img src="img/chars/chan.webp" alt="Chan" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>CH</span></div>
+              <span>Chan</span>
+            </button>
+            <button class="char-btn" data-char="Nicolas">
+              <div class="char-avatar"><img src="img/chars/nicolas.webp" alt="Nicolas" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>NI</span></div>
+              <span>Nicolas</span>
+            </button>
+            <button class="char-btn" data-char="Sous">
+              <div class="char-avatar"><img src="img/chars/sous.webp" alt="Sous" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>SO</span></div>
+              <span>Sous</span>
+            </button>
+          </div>
+
+          <!-- UpBeats!: Neo, Didi, Hugh, Rasca, Ranka -->
+          <div class="char-grid" data-unit-chars="UpBeats!" hidden>
+            <button class="char-btn" data-char="Neo">
+              <div class="char-avatar"><img src="img/chars/neo.webp" alt="Neo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>NE</span></div>
+              <span>Neo</span>
+            </button>
+            <button class="char-btn" data-char="Didi">
+              <div class="char-avatar"><img src="img/chars/didi.webp" alt="Didi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>DI</span></div>
+              <span>Didi</span>
+            </button>
+            <button class="char-btn" data-char="Hugh">
+              <div class="char-avatar"><img src="img/chars/hugh.webp" alt="Hugh" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>HU</span></div>
+              <span>Hugh</span>
+            </button>
+            <button class="char-btn" data-char="Rasca">
+              <div class="char-avatar"><img src="img/chars/rasca.webp" alt="Rasca" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>RS</span></div>
+              <span>Rasca</span>
+            </button>
+            <button class="char-btn" data-char="Ranka">
+              <div class="char-avatar"><img src="img/chars/ranka.webp" alt="Ranka" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>RK</span></div>
+              <span>Ranka</span>
+            </button>
+          </div>
+
+          <!-- aMazINC: Laughta, Shu, Noah -->
+          <div class="char-grid" data-unit-chars="aMazINC" hidden>
+            <button class="char-btn" data-char="Laughta">
+              <div class="char-avatar"><img src="img/chars/laughta.webp" alt="Laughta" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>LA</span></div>
+              <span>Laughta</span>
+            </button>
+            <button class="char-btn" data-char="Shu">
+              <div class="char-avatar"><img src="img/chars/shu.webp" alt="Shu" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>SH</span></div>
+              <span>Shu</span>
+            </button>
+            <button class="char-btn" data-char="Noah">
+              <div class="char-avatar"><img src="img/chars/noah.webp" alt="Noah" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>NO</span></div>
+              <span>Noah</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST UPDATE CARD -->
+    <section class="section-block" id="latestUpdateSection">
+      <div class="card latest-card" id="latestCard">
+        <!-- Se rellena automáticamente desde stories.json -->
+      </div>
+    </section>
+
+    <!-- CATEGORY PILLS -->
+    <section class="category-bar" id="categoryFilters">
+      <button class="pill active" data-category="All">All</button>
+      <button class="pill" data-category="Main">Main Story</button>
+      <button class="pill" data-category="Event">Event</button>
+      <button class="pill" data-category="Card">Card Story</button>
+      <button class="pill" data-category="Other">Other</button>
+    </section>
+
+    <!-- TRANSLATION ARCHIVE -->
+    <section class="section-block">
+      <div class="archive-header">
+        <span class="section-label">TRANSLATION ARCHIVE</span>
+        <span class="story-count" id="storyCount">0 stories</span>
+      </div>
+
+      <div class="archive-list" id="archiveList">
+        <!-- Aquí se cargan dinámicamente las tarjetas de historias -->
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: RULES -->
+  <div class="modal-backdrop" id="rulesModal" hidden>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📜 Translation Rules & Notes</h2>
+        <button class="close-modal" id="closeRulesBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Method:</strong> Translations are created using Machine Translation (MTL) as a base, followed by thorough human editing for English fluency and character voice.</li>
+          <li><strong>No Reposting:</strong> Please do not repost or re-upload my translations onto other websites or videos. Sharing direct links to this directory is always welcome!</li>
+          <li><strong>Credits:</strong> <em>Disney Sparklink Stars</em> and all characters belong to Disney &amp; coly.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHAPTER READER & TRANSLATION COMPARATOR -->
+  <div class="modal-backdrop" id="readerModal" hidden>
+    <div class="modal-box reader-box">
+      <div class="modal-header">
+        <div>
+          <span class="reader-meta" id="readerStoryTitle">Story Title</span>
+          <h2 id="readerChapterTitle">Chapter 1</h2>
+        </div>
+        <button class="close-modal" id="closeReaderBtn">✕</button>
+      </div>
+
+      <!-- VIEW MODE SWITCHER (English Only vs Side-by-Side JP/EN) -->
+      <div class="reader-toolbar">
+        <div class="view-switcher">
+          <button class="mode-btn active" data-mode="compare">⚖️ Compare (JP / EN)</button>
+          <button class="mode-btn" data-mode="en-only">📖 English Only</button>
+        </div>
+        <div class="chapter-nav">
+          <button id="prevChapterBtn" class="nav-chap-btn">← Prev</button>
+          <button id="nextChapterBtn" class="nav-chap-btn">Next →</button>
+        </div>
+      </div>
+
+      <div class="modal-body reader-content" id="readerContent">
+        <!-- Diálogos cargados dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Unofficial fan archive by SatellaMoonveil • Not affiliated with Disney or coly.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
