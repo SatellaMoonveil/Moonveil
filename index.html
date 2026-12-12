@@ -18,7 +18,8 @@
     </button>
   </header>
 
-  <main class="container">
+  <!-- VISTA 1: DIRECTORIO PRINCIPAL -->
+  <main class="container" id="directoryView">
     <!-- HERO SECTION -->
     <section class="hero">
       <h1 class="hero-title">satella's directory ☾</h1>
@@ -197,6 +198,36 @@
     </section>
   </main>
 
+  <!-- VISTA 2: LECTURA A PÁGINA COMPLETA (SIN POP-UP) -->
+  <main class="container reader-page" id="readerPageView" hidden>
+    <div class="reader-top-bar">
+      <button class="back-dir-btn" id="backToDirBtn">← Back to Directory</button>
+      <div class="chapter-nav">
+        <button id="prevChapterBtn" class="nav-chap-btn">← Prev</button>
+        <button id="nextChapterBtn" class="nav-chap-btn">Next →</button>
+      </div>
+    </div>
+
+    <article class="card reader-article">
+      <header class="reader-article-header">
+        <span class="reader-meta" id="readerStoryTitle">Story Title</span>
+        <h1 class="reader-article-title" id="readerChapterTitle">Chapter 1</h1>
+      </header>
+
+      <div class="reader-content" id="readerContent">
+        <!-- Diálogos tipo chat cargados dinámicamente -->
+      </div>
+
+      <footer class="reader-bottom-nav">
+        <button class="back-dir-btn" id="bottomBackBtn">← Back to Directory</button>
+        <div class="chapter-nav">
+          <button id="prevChapterBottomBtn" class="nav-chap-btn">← Prev</button>
+          <button id="nextChapterBottomBtn" class="nav-chap-btn">Next →</button>
+        </div>
+      </footer>
+    </article>
+  </main>
+
   <!-- MODAL: RULES -->
   <div class="modal-backdrop" id="rulesModal" hidden>
     <div class="modal-box">
@@ -210,31 +241,6 @@
           <li><strong>No Reposting:</strong> Please do not repost or re-upload my translations onto other websites or videos. Sharing direct links to this directory is always welcome!</li>
           <li><strong>Credits:</strong> <em>Disney Sparklink Stars</em> and all characters belong to Disney &amp; coly.</li>
         </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: CHAPTER READER (CHAT / WIKI STYLE) -->
-  <div class="modal-backdrop" id="readerModal" hidden>
-    <div class="modal-box reader-box">
-      <div class="modal-header">
-        <div>
-          <span class="reader-meta" id="readerStoryTitle">Story Title</span>
-          <h2 id="readerChapterTitle">Chapter 1</h2>
-        </div>
-        <button class="close-modal" id="closeReaderBtn">✕</button>
-      </div>
-
-      <div class="reader-toolbar">
-        <span class="reader-hint">✦ English Fan Translation</span>
-        <div class="chapter-nav">
-          <button id="prevChapterBtn" class="nav-chap-btn">← Prev</button>
-          <button id="nextChapterBtn" class="nav-chap-btn">Next →</button>
-        </div>
-      </div>
-
-      <div class="modal-body reader-content" id="readerContent">
-        <!-- Diálogos tipo chat cargados dinámicamente -->
       </div>
     </div>
   </div>
