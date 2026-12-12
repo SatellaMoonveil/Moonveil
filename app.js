@@ -27,16 +27,28 @@ function updateThemeButton(theme) {
   themeToggle.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
 }
 
-// 2. CARGAR ÍNDICE DE HISTORIAS DESDE stories.json (sin caché antigua)
+// 2. CARGAR ÍNDICE DE HISTORIAS DESDE stories.json
 async function initArchive() {
   try {
     const res = await fetch(`stories.json?v=${Date.now()}`);
     storiesData = await res.json();
     renderLatestUpdate();
     renderArchive();
+    checkInitialHash();
   } catch (err) {
     document.getElementById("archiveList").innerHTML =
       `<p style="color:var(--text-muted); text-align:center;">No stories loaded yet. Check stories.json!</p>`;
+  }
+}
+
+// Permite abrir enlaces directos como #newcomer-fest/2
+function checkInitialHash() {
+  const hash = window.location.hash.replace("#", "");
+  if (!hash || !hash.includes("/")) return;
+  const [storyId, chapNum] = hash.split("/");
+  const chapIndex = parseInt(chapNum, 10) - 1;
+  if (storyId && !isNaN(chapIndex) && chapIndex >= 0) {
+    openReader(storyId, chapIndex);
   }
 }
 
@@ -112,6 +124,7 @@ charButtons.forEach((btn) => {
 clearFiltersBtn.addEventListener("click", resetAllFilters);
 document.getElementById("resetHome").addEventListener("click", (e) => {
   e.preventDefault();
+  closeReaderPage();
   resetAllFilters();
 });
 
@@ -236,8 +249,9 @@ rulesModal.addEventListener("click", (e) => {
   if (e.target === rulesModal) rulesModal.hidden = true;
 });
 
-// 9. LECTOR DE CAPÍTULOS ESTILO CHAT / WIKI (CON CARGA SIN CACHÉ)
-const readerModal = document.getElementById("readerModal");
+// 9. LECTOR A PÁGINA COMPLETA (SIN POP-UP)
+const directoryView = document.getElementById("directoryView");
+const readerPageView = document.getElementById("readerPageView");
 const readerContent = document.getElementById("readerContent");
 
 async function openReader(storyId, chapterIndex) {
@@ -245,10 +259,13 @@ async function openReader(storyId, chapterIndex) {
   if (!activeStory) return;
   activeChapterIndex = chapterIndex;
 
+  directoryView.hidden = true;
+  readerPageView.hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
   document.getElementById("readerStoryTitle").textContent = `${activeStory.title} • ${activeStory.unit}`;
   document.getElementById("readerChapterTitle").textContent = activeStory.chapters[chapterIndex] || "Loading...";
   readerContent.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px 0;">Loading chapter... ☾</p>`;
-  readerModal.hidden = false;
 
   if (!loadedStoryChapters[storyId]) {
     try {
@@ -265,6 +282,13 @@ async function openReader(storyId, chapterIndex) {
   renderChapterReader();
 }
 
+function closeReaderPage() {
+  readerPageView.hidden = true;
+  directoryView.hidden = false;
+  history.replaceState(null, "", window.location.pathname);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function renderChapterReader() {
   const chaptersArray = loadedStoryChapters[activeStory.id];
   const chapter = chaptersArray[activeChapterIndex];
@@ -274,11 +298,18 @@ function renderChapterReader() {
     return;
   }
 
+  history.replaceState(null, "", `#${activeStory.id}/${activeChapterIndex + 1}`);
+
   document.getElementById("readerStoryTitle").textContent = `${activeStory.title} • ${activeStory.unit}`;
   document.getElementById("readerChapterTitle").textContent = chapter.title;
 
-  document.getElementById("prevChapterBtn").disabled = activeChapterIndex === 0;
-  document.getElementById("nextChapterBtn").disabled = activeChapterIndex === chaptersArray.length - 1;
+  const isFirst = activeChapterIndex === 0;
+  const isLast = activeChapterIndex === chaptersArray.length - 1;
+
+  document.getElementById("prevChapterBtn").disabled = isFirst;
+  document.getElementById("nextChapterBtn").disabled = isLast;
+  document.getElementById("prevChapterBottomBtn").disabled = isFirst;
+  document.getElementById("nextChapterBottomBtn").disabled = isLast;
 
   let sceneHeaderHTML = "";
   if (chapter.location || chapter.time || chapter.image) {
@@ -322,7 +353,7 @@ function renderChapterReader() {
     .join("");
 
   readerContent.innerHTML = sceneHeaderHTML + `<div class="chat-stream">${linesHTML}</div>`;
-  readerContent.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function formatParagraphs(text) {
@@ -333,25 +364,27 @@ function formatParagraphs(text) {
     .join("");
 }
 
-document.getElementById("prevChapterBtn").addEventListener("click", () => {
+function goPrevChapter() {
   if (activeChapterIndex > 0) {
     activeChapterIndex--;
     renderChapterReader();
   }
-});
+}
 
-document.getElementById("nextChapterBtn").addEventListener("click", () => {
+function goNextChapter() {
   const chaptersArray = loadedStoryChapters[activeStory.id] || [];
   if (activeChapterIndex < chaptersArray.length - 1) {
     activeChapterIndex++;
     renderChapterReader();
   }
-});
+}
 
-document.getElementById("closeReaderBtn").addEventListener("click", () => (readerModal.hidden = true));
-readerModal.addEventListener("click", (e) => {
-  if (e.target === readerModal) readerModal.hidden = true;
-});
+document.getElementById("backToDirBtn").addEventListener("click", closeReaderPage);
+document.getElementById("bottomBackBtn").addEventListener("click", closeReaderPage);
+document.getElementById("prevChapterBtn").addEventListener("click", goPrevChapter);
+document.getElementById("nextChapterBtn").addEventListener("click", goNextChapter);
+document.getElementById("prevChapterBottomBtn").addEventListener("click", goPrevChapter);
+document.getElementById("nextChapterBottomBtn").addEventListener("click", goNextChapter);
 
 // ARRANCAR
 initArchive();
