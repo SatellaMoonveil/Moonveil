@@ -299,7 +299,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
 }
 
 .latest-info h3 {
@@ -331,8 +331,8 @@ body {
 }
 
 .latest-banner {
-  width: 190px;
-  height: 76px;
+  width: 230px;
+  height: 92px;
   border-radius: 12px;
   object-fit: contain;
   background: transparent;
@@ -400,20 +400,20 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   cursor: pointer;
 }
 
 .story-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 18px;
 }
 
 .story-thumb {
-  width: 150px;
-  height: 60px;
-  border-radius: 10px;
+  width: 220px;
+  height: 88px;
+  border-radius: 12px;
   object-fit: contain;
   background: transparent;
   flex-shrink: 0;
@@ -422,16 +422,16 @@ body {
 
 .story-title {
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1.08rem;
 }
 
 .story-tag {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--text-muted);
   text-transform: uppercase;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .chapter-list {
@@ -729,10 +729,95 @@ body {
   .latest-banner {
     width: 100%;
     height: auto;
-    max-height: 110px;
+    max-height: 120px;
+  }
+  .story-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
   .story-thumb {
-    width: 110px;
-    height: 46px;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+  }
+}
+
+/* EFECTO DE ESTRELLAS / DESTELLOS EN EL FONDO */
+.starfield {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.starfield::before,
+.starfield::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+/* Capa 1: Estrellas pequeñas constantes */
+.starfield::before {
+  background-image:
+    radial-gradient(1.5px 1.5px at 24px 36px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 92px 140px, rgba(155, 232, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 175px 68px, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1px 1px at 240px 210px, rgba(99, 210, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 310px 95px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 65px 260px, rgba(255, 255, 255, 0.6), transparent);
+  background-size: 350px 300px;
+  opacity: 0.75;
+}
+
+/* Capa 2: Destellos que titilan suavemente */
+.starfield::after {
+  background-image:
+    radial-gradient(2px 2px at 55px 80px, #ffffff, transparent),
+    radial-gradient(2.5px 2.5px at 140px 190px, #9be8ff, transparent),
+    radial-gradient(2px 2px at 220px 45px, #ffffff, transparent),
+    radial-gradient(2.5px 2.5px at 290px 240px, #63d2ff, transparent),
+    radial-gradient(2px 2px at 360px 130px, #ffffff, transparent);
+  background-size: 400px 320px;
+  animation: twinkleStars 4.5s ease-in-out infinite alternate;
+}
+
+/* En modo claro: destellos celestes y blancos suaves como reflejos en el agua */
+[data-theme="light"] .starfield::before {
+  background-image:
+    radial-gradient(2px 2px at 24px 36px, rgba(26, 109, 255, 0.28), transparent),
+    radial-gradient(1.5px 1.5px at 92px 140px, rgba(56, 189, 248, 0.35), transparent),
+    radial-gradient(2px 2px at 175px 68px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1.5px 1.5px at 240px 210px, rgba(26, 109, 255, 0.25), transparent),
+    radial-gradient(2px 2px at 310px 95px, rgba(255, 255, 255, 0.85), transparent);
+}
+
+[data-theme="light"] .starfield::after {
+  background-image:
+    radial-gradient(2.5px 2.5px at 55px 80px, rgba(56, 189, 248, 0.45), transparent),
+    radial-gradient(3px 3px at 140px 190px, #ffffff, transparent),
+    radial-gradient(2.5px 2.5px at 220px 45px, rgba(26, 109, 255, 0.35), transparent),
+    radial-gradient(3px 3px at 290px 240px, #ffffff, transparent);
+}
+
+/* Asegura que las tarjetas y botones queden siempre por encima de las estrellas */
+.navbar,
+.container,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes twinkleStars {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1.05);
   }
 }
