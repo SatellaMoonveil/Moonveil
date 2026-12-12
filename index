@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SatellaMoonveil — Disney Sparklink Stars Translations</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="brand" id="resetHome">SATELLAMOONVEIL ☾</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      ☾ Dark mode
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <h1 class="hero-title">satella's directory ☾</h1>
+      <p class="hero-subtitle">
+        Disney Sparklink Stars fan translations (MTL + human editing for natural flow).<br />
+        Please read my rules <button class="link-btn" id="openRulesBtn">here!</button>
+      </p>
+
+      <!-- SEARCH BAR -->
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search stories, characters, units..."
+          autocomplete="off"
+        />
+        <button class="clear-search" id="clearSearch" hidden>✕</button>
+      </div>
+    </section>
+
+    <!-- UNIT QUICK FILTERS -->
+    <section class="section-block">
+      <div class="section-label">✦ UNIT FILTERS ✦</div>
+      <div class="card unit-filter-card">
+        <div class="unit-grid" id="unitFilters">
+          <button class="unit-btn" data-unit="Midveil">
+            <div class="unit-avatar unit-midveil">
+              <img src="img/midveil.png" alt="Midveil" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <span class="unit-fallback">M</span>
+            </div>
+            <span class="unit-name">Midveil</span>
+          </button>
+
+          <button class="unit-btn" data-unit="Endelore">
+            <div class="unit-avatar unit-endelore">
+              <img src="img/endelore.png" alt="Endelore" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <span class="unit-fallback">E</span>
+            </div>
+            <span class="unit-name">Endelore</span>
+          </button>
+
+          <button class="unit-btn" data-unit="UpBeats!">
+            <div class="unit-avatar unit-upbeats">
+              <img src="img/upbeats.png" alt="UpBeats!" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <span class="unit-fallback">U!</span>
+            </div>
+            <span class="unit-name">UpBeats!</span>
+          </button>
+
+          <button class="unit-btn" data-unit="AmaZing">
+            <div class="unit-avatar unit-amazing">
+              <img src="img/amazing.png" alt="AmaZing" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <span class="unit-fallback">AZ</span>
+            </div>
+            <span class="unit-name">AmaZing</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST UPDATE CARD -->
+    <section class="section-block" id="latestUpdateSection">
+      <div class="card latest-card" id="latestCard">
+        <!-- Se rellena automáticamente desde stories.json -->
+      </div>
+    </section>
+
+    <!-- CATEGORY PILLS -->
+    <section class="category-bar" id="categoryFilters">
+      <button class="pill active" data-category="All">All</button>
+      <button class="pill" data-category="Main">Main Story</button>
+      <button class="pill" data-category="Event">Event</button>
+      <button class="pill" data-category="Card">Card Story</button>
+      <button class="pill" data-category="Other">Other</button>
+    </section>
+
+    <!-- TRANSLATION ARCHIVE -->
+    <section class="section-block">
+      <div class="archive-header">
+        <span class="section-label">TRANSLATION ARCHIVE</span>
+        <span class="story-count" id="storyCount">0 stories</span>
+      </div>
+
+      <div class="archive-list" id="archiveList">
+        <!-- Aquí se cargan dinámicamente las tarjetas de historias -->
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: RULES -->
+  <div class="modal-backdrop" id="rulesModal" hidden>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📜 Translation Rules & Notes</h2>
+        <button class="close-modal" id="closeRulesBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Method:</strong> Translations are created using Machine Translation (MTL) as a base, followed by thorough human editing for English fluency and character voice.</li>
+          <li><strong>No Reposting:</strong> Please do not repost or re-upload my translations onto other websites or videos. Sharing direct links to this directory is always welcome!</li>
+          <li><strong>Credits:</strong> <em>Disney Sparklink Stars</em> and all characters belong to Disney &amp; coly.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHAPTER READER & TRANSLATION COMPARATOR -->
+  <div class="modal-backdrop" id="readerModal" hidden>
+    <div class="modal-box reader-box">
+      <div class="modal-header">
+        <div>
+          <span class="reader-meta" id="readerStoryTitle">Story Title</span>
+          <h2 id="readerChapterTitle">Chapter 1</h2>
+        </div>
+        <button class="close-modal" id="closeReaderBtn">✕</button>
+      </div>
+
+      <!-- VIEW MODE SWITCHER (English Only vs Side-by-Side JP/EN) -->
+      <div class="reader-toolbar">
+        <div class="view-switcher">
+          <button class="mode-btn active" data-mode="compare">⚖️ Compare (JP / EN)</button>
+          <button class="mode-btn" data-mode="en-only">📖 English Only</button>
+        </div>
+        <div class="chapter-nav">
+          <button id="prevChapterBtn" class="nav-chap-btn">← Prev</button>
+          <button id="nextChapterBtn" class="nav-chap-btn">Next →</button>
+        </div>
+      </div>
+
+      <div class="modal-body reader-content" id="readerContent">
+        <!-- Diálogos cargados dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Unofficial fan archive by SatellaMoonveil • Not affiliated with Disney or coly.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
