@@ -1,4 +1,5 @@
 let storiesData = [];
+let loadedStoryChapters = {}; // Caché en memoria de los capítulos descargados
 let currentUnit = null;
 let currentChar = null;
 let currentCategory = "All";
@@ -26,7 +27,7 @@ function updateThemeButton(theme) {
   themeToggle.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
 }
 
-// 2. CARGAR HISTORIAS DESDE stories.json
+// 2. CARGAR ÍNDICE DE HISTORIAS DESDE stories.json
 async function initArchive() {
   try {
     const res = await fetch("stories.json");
@@ -43,19 +44,19 @@ async function initArchive() {
 function renderLatestUpdate() {
   const latestStory = storiesData.find((s) => s.isLatest) || storiesData[0];
   const latestCard = document.getElementById("latestCard");
-  if (!latestStory || !latestStory.chapters.length) {
+  if (!latestStory || !latestStory.chapters || !latestStory.chapters.length) {
     document.getElementById("latestUpdateSection").hidden = true;
     return;
   }
 
   const lastChapIndex = latestStory.chapters.length - 1;
-  const lastChap = latestStory.chapters[lastChapIndex];
+  const lastChapTitle = latestStory.chapters[lastChapIndex];
 
   latestCard.innerHTML = `
     <div class="latest-info">
       <span class="section-label">LATEST UPDATE ✦</span>
       <h3>${latestStory.title}</h3>
-      <div class="latest-chapter">${lastChap.title}</div>
+      <div class="latest-chapter">${lastChapTitle}</div>
       <div class="latest-chars">Featuring: ${latestStory.characters.join(", ")}</div>
       <button class="latest-link" onclick="openReader('${latestStory.id}', ${lastChapIndex})">
         View latest chapter →
@@ -176,7 +177,7 @@ function renderArchive() {
       story.title.toLowerCase().includes(searchQuery) ||
       story.unit.toLowerCase().includes(searchQuery) ||
       story.characters.some((c) => c.toLowerCase().includes(searchQuery)) ||
-      story.chapters.some((ch) => ch.title.toLowerCase().includes(searchQuery));
+      story.chapters.some((chTitle) => chTitle.toLowerCase().includes(searchQuery));
 
     return matchUnit && matchChar && matchCat && matchSearch;
   });
@@ -192,9 +193,9 @@ function renderArchive() {
     .map((story) => {
       const chaptersHTML = story.chapters
         .map(
-          (ch, idx) => `
+          (chTitle, idx) => `
           <div class="chapter-item" onclick="openReader('${story.id}', ${idx})">
-            <span>${ch.title}</span>
+            <span>${chTitle}</span>
             <span style="color:var(--accent);">Read →</span>
           </div>
         `
@@ -235,27 +236,51 @@ rulesModal.addEventListener("click", (e) => {
   if (e.target === rulesModal) rulesModal.hidden = true;
 });
 
-// 9. LECTOR DE CAPÍTULOS ESTILO CHAT / WIKI
+// 9. LECTOR DE CAPÍTULOS ESTILO CHAT / WIKI (CON CARGA BAJO DEMANDA)
 const readerModal = document.getElementById("readerModal");
 const readerContent = document.getElementById("readerContent");
 
-function openReader(storyId, chapterIndex) {
+async function openReader(storyId, chapterIndex) {
   activeStory = storiesData.find((s) => s.id === storyId);
   if (!activeStory) return;
   activeChapterIndex = chapterIndex;
-  renderChapterReader();
+
+  document.getElementById("readerStoryTitle").textContent = `${activeStory.title} • ${activeStory.unit}`;
+  document.getElementById("readerChapterTitle").textContent = activeStory.chapters[chapterIndex] || "Loading...";
+  readerContent.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px 0;">Loading chapter... ☾</p>`;
   readerModal.hidden = false;
+
+  // Si aún no hemos descargado el archivo de capítulos de esta historia, lo pedimos ahora
+  if (!loadedStoryChapters[storyId]) {
+    try {
+      const filePath = activeStory.file || `chapters/${storyId}.json`;
+      const res = await fetch(filePath);
+      if (!res.ok) throw new Error("Chapter file not found");
+      loadedStoryChapters[storyId] = await res.json();
+    } catch (err) {
+      readerContent.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px 0;">Could not load chapter file. Check <code>chapters/${storyId}.json</code>!</p>`;
+      return;
+    }
+  }
+
+  renderChapterReader();
 }
 
 function renderChapterReader() {
-  const chapter = activeStory.chapters[activeChapterIndex];
+  const chaptersArray = loadedStoryChapters[activeStory.id];
+  const chapter = chaptersArray[activeChapterIndex];
+
+  if (!chapter) {
+    readerContent.innerHTML = `<p style="text-align:center; color:var(--text-muted);">Chapter not added yet.</p>`;
+    return;
+  }
+
   document.getElementById("readerStoryTitle").textContent = `${activeStory.title} • ${activeStory.unit}`;
   document.getElementById("readerChapterTitle").textContent = chapter.title;
 
   document.getElementById("prevChapterBtn").disabled = activeChapterIndex === 0;
-  document.getElementById("nextChapterBtn").disabled = activeChapterIndex === activeStory.chapters.length - 1;
+  document.getElementById("nextChapterBtn").disabled = activeChapterIndex === chaptersArray.length - 1;
 
-  // Cabecera opcional de escena (Location, Time o captura del juego)
   let sceneHeaderHTML = "";
   if (chapter.location || chapter.time || chapter.image) {
     sceneHeaderHTML = `
@@ -267,7 +292,6 @@ function renderChapterReader() {
     `;
   }
 
-  // Líneas de diálogo estilo chat con avatar a la izquierda
   const linesHTML = chapter.lines
     .map((line) => {
       if (!line.speaker || line.speaker.toLowerCase() === "narration") {
@@ -318,7 +342,8 @@ document.getElementById("prevChapterBtn").addEventListener("click", () => {
 });
 
 document.getElementById("nextChapterBtn").addEventListener("click", () => {
-  if (activeChapterIndex < activeStory.chapters.length - 1) {
+  const chaptersArray = loadedStoryChapters[activeStory.id] || [];
+  if (activeChapterIndex < chaptersArray.length - 1) {
     activeChapterIndex++;
     renderChapterReader();
   }
