@@ -84,7 +84,7 @@
           </button>
         </div>
 
-        <!-- CHARACTER SUB-FILTERS (aparecen al seleccionar una unidad) -->
+        <!-- CHARACTER SUB-FILTERS -->
         <div class="character-drawer" id="characterDrawer" hidden>
           <div class="drawer-divider"></div>
           <div class="card-mini-title" id="selectedUnitLabel">UNIT MEMBERS</div>
@@ -214,7 +214,7 @@
     </div>
   </div>
 
-  <!-- MODAL: CHAPTER READER & TRANSLATION COMPARATOR -->
+  <!-- MODAL: CHAPTER READER (CHAT / WIKI STYLE) -->
   <div class="modal-backdrop" id="readerModal" hidden>
     <div class="modal-box reader-box">
       <div class="modal-header">
@@ -225,12 +225,8 @@
         <button class="close-modal" id="closeReaderBtn">✕</button>
       </div>
 
-      <!-- VIEW MODE SWITCHER (English Only vs Side-by-Side JP/EN) -->
       <div class="reader-toolbar">
-        <div class="view-switcher">
-          <button class="mode-btn active" data-mode="compare">⚖️ Compare (JP / EN)</button>
-          <button class="mode-btn" data-mode="en-only">📖 English Only</button>
-        </div>
+        <span class="reader-hint">✦ English Fan Translation</span>
         <div class="chapter-nav">
           <button id="prevChapterBtn" class="nav-chap-btn">← Prev</button>
           <button id="nextChapterBtn" class="nav-chap-btn">Next →</button>
@@ -238,7 +234,7 @@
       </div>
 
       <div class="modal-body reader-content" id="readerContent">
-        <!-- Diálogos cargados dinámicamente -->
+        <!-- Diálogos tipo chat cargados dinámicamente -->
       </div>
     </div>
   </div>
