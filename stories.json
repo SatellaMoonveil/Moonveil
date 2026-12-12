@@ -1,29 +1,27 @@
 [
   {
-    "id": "midveil-intro-01",
+    "id": "midveil-starlit-prelude",
     "title": "Midveil: Starlit Prelude",
     "category": "Main",
-    "isLatest": true,
-    "units": ["Midveil"],
+    "unit": "Midveil",
     "characters": ["Elie", "Ash", "Rent"],
-    "banner": "img/banners/midveil-prelude.jpg",
+    "banner": "",
+    "isLatest": true,
     "chapters": [
       {
         "title": "Episode 1 — Beyond the Horizon",
+        "location": "Midveil Dormitory",
         "lines": [
           {
             "speaker": "Elie",
-            "jp": "ここから新しい物語が始まるんだね。",
-            "en": "So this is where our new story begins."
+            "en": "So this is where our new story begins.\nLet's give it everything we've got!"
           },
           {
             "speaker": "Rent",
-            "jp": "油断するなよ、エリー。準備はいいか？",
             "en": "Don't let your guard down, Elie. Are you ready?"
           },
           {
             "speaker": "Ash",
-            "jp": "ふふ、みんな気合十分みたいだね。",
             "en": "Hehe, looks like everyone's fired up."
           }
         ]
