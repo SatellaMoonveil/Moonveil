@@ -1,31 +1,15 @@
 [
   {
-    "id": "midveil-starlit-prelude",
-    "title": "Midveil: Starlit Prelude",
-    "category": "Main",
+    "id": "newcomer-fest",
+    "title": "Newcomer Fest",
+    "category": "Event",
     "unit": "Midveil",
-    "characters": ["Elie", "Ash", "Rent"],
+    "characters": ["Ash"],
     "banner": "",
     "isLatest": true,
+    "file": "chapters/newcomer-fest.json",
     "chapters": [
-      {
-        "title": "Episode 1 — Beyond the Horizon",
-        "location": "Midveil Dormitory",
-        "lines": [
-          {
-            "speaker": "Elie",
-            "en": "So this is where our new story begins.\nLet's give it everything we've got!"
-          },
-          {
-            "speaker": "Rent",
-            "en": "Don't let your guard down, Elie. Are you ready?"
-          },
-          {
-            "speaker": "Ash",
-            "en": "Hehe, looks like everyone's fired up."
-          }
-        ]
-      }
+      "Episode 1: My Ideal Form"
     ]
   }
 ]
