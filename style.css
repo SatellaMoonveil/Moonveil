@@ -90,7 +90,7 @@ body {
 
 /* MAIN CONTAINER */
 .container {
-  max-width: 720px;
+  max-width: 740px;
   margin: 0 auto;
   padding: 10px 18px 60px;
 }
@@ -261,7 +261,6 @@ body {
   border: 2px solid var(--border);
 }
 
-/* Fondo luminoso cristalino para que destaquen todos los logos de unidad */
 .unit-avatar {
   background: radial-gradient(circle, #ffffff 35%, #d6eeff 100%);
   border-color: rgba(155, 232, 255, 0.7);
@@ -462,67 +461,91 @@ body {
   color: var(--accent);
 }
 
-/* MODALS & READER */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(5, 11, 28, 0.75);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 100;
-}
-
-.modal-box {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  width: 100%;
-  max-width: 540px;
-  max-height: 88vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-}
-
-.reader-box {
-  max-width: 780px;
-}
-
-.modal-header {
-  padding: 16px 20px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+/* VISTA DE LECTURA A PÁGINA COMPLETA */
+.reader-top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.back-dir-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.back-dir-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.chapter-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-chap-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-chap-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nav-chap-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.reader-article {
+  padding: 26px 24px;
+}
+
+.reader-article-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .reader-meta {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--accent);
   font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
 }
 
-.close-modal {
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  color: var(--text);
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  cursor: pointer;
+.reader-article-title {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.65rem;
   font-weight: 700;
+  color: var(--text);
 }
 
-.reader-toolbar {
-  padding: 10px 20px;
-  background: var(--surface-soft);
-  border-bottom: 1px solid var(--border);
+.reader-bottom-nav {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -530,65 +553,26 @@ body {
   gap: 10px;
 }
 
-.chapter-nav {
-  display: flex;
-  gap: 6px;
-}
-
-.nav-chap-btn {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 6px 12px;
-  border-radius: 10px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.nav-chap-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.modal-body {
-  padding: 20px;
-  overflow-y: auto;
-}
-
-.modal-body ul {
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
 /* LECTOR ESTILO CHAT / WIKI */
-.reader-hint {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
 .scene-meta-box {
   background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 14px 16px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .scene-meta-item {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
 }
 
 .scene-cg {
   width: 100%;
-  max-height: 340px;
+  max-height: 360px;
   object-fit: cover;
   border-radius: 10px;
   margin-top: 6px;
@@ -598,7 +582,7 @@ body {
 .chat-stream {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .chat-row {
@@ -608,8 +592,8 @@ body {
 }
 
 .chat-avatar {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
@@ -640,15 +624,15 @@ body {
 }
 
 .chat-speaker {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--accent);
   margin-bottom: 4px;
 }
 
 .chat-text {
-  font-size: 0.96rem;
-  line-height: 1.65;
+  font-size: 0.98rem;
+  line-height: 1.68;
   color: var(--text);
   display: flex;
   flex-direction: column;
@@ -662,7 +646,65 @@ body {
   border-left: 3px solid var(--accent);
   padding: 10px 14px;
   border-radius: 0 10px 10px 0;
-  font-size: 0.93rem;
+  font-size: 0.94rem;
+}
+
+/* MODAL DE REGLAS */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 11, 28, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+  padding: 16px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-modal {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-body ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .footer {
@@ -675,5 +717,8 @@ body {
 @media (max-width: 600px) {
   .unit-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .reader-article {
+    padding: 20px 16px;
   }
 }
