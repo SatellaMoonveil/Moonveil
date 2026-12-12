@@ -247,8 +247,8 @@ body {
 }
 
 .unit-avatar, .char-avatar {
-  width: 58px;
-  height: 58px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
   overflow: hidden;
   display: flex;
@@ -259,6 +259,13 @@ body {
   font-weight: 700;
   font-family: 'Quicksand', sans-serif;
   border: 2px solid var(--border);
+}
+
+/* Fondo luminoso cristalino para que destaquen todos los logos de unidad */
+.unit-avatar {
+  background: radial-gradient(circle, #ffffff 35%, #d6eeff 100%);
+  border-color: rgba(155, 232, 255, 0.7);
+  box-shadow: 0 0 14px rgba(99, 210, 255, 0.25);
 }
 
 .unit-avatar img, .char-avatar img {
