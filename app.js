@@ -34,21 +34,44 @@ async function initArchive() {
     storiesData = await res.json();
     renderLatestUpdate();
     renderArchive();
-    checkInitialHash();
+    checkInitialRoute();
   } catch (err) {
     document.getElementById("archiveList").innerHTML =
       `<p style="color:var(--text-muted); text-align:center;">No stories loaded yet. Check stories.json!</p>`;
   }
 }
 
-// Permite abrir enlaces directos como #newcomer-fest/2
-function checkInitialHash() {
+// Soporta ?story=newcomer-fest (para Google), ?story=newcomer-fest&ep=1 y #newcomer-fest/1
+function checkInitialRoute() {
+  const params = new URLSearchParams(window.location.search);
+  const queryStory = params.get("story");
+  const queryEp = params.get("ep");
+
+  if (queryStory && queryEp) {
+    const chapIndex = Math.max(0, (parseInt(queryEp, 10) || 1) - 1);
+    openReader(queryStory, chapIndex);
+    return;
+  }
+
+  if (queryStory) {
+    const targetStory = storiesData.find((s) => s.id === queryStory);
+    if (targetStory) {
+      searchQuery = targetStory.title.toLowerCase();
+      document.getElementById("searchInput").value = targetStory.title;
+      document.getElementById("clearSearch").hidden = false;
+      document.title = `${targetStory.title} (${targetStory.characters.join(", ")}) — Disney Sparklink Stars English Translation`;
+      renderArchive();
+    }
+    return;
+  }
+
   const hash = window.location.hash.replace("#", "");
-  if (!hash || !hash.includes("/")) return;
-  const [storyId, chapNum] = hash.split("/");
-  const chapIndex = parseInt(chapNum, 10) - 1;
-  if (storyId && !isNaN(chapIndex) && chapIndex >= 0) {
-    openReader(storyId, chapIndex);
+  if (hash && hash.includes("/")) {
+    const [storyId, chapNum] = hash.split("/");
+    const chapIndex = parseInt(chapNum, 10) - 1;
+    if (storyId && !isNaN(chapIndex) && chapIndex >= 0) {
+      openReader(storyId, chapIndex);
+    }
   }
 }
 
@@ -74,7 +97,7 @@ function renderLatestUpdate() {
         View latest chapter →
       </button>
     </div>
-    ${latestStory.banner ? `<img class="latest-banner" src="${latestStory.banner}" alt="${latestStory.title}" onerror="this.style.display='none'">` : ""}
+    ${latestStory.banner ? `<img class="latest-banner" src="${latestStory.banner}" alt="${latestStory.title} English Translation" onerror="this.style.display='none'">` : ""}
   `;
 }
 
@@ -135,6 +158,8 @@ function resetAllFilters() {
   searchQuery = "";
   document.getElementById("searchInput").value = "";
   document.getElementById("clearSearch").hidden = true;
+  document.title = "SatellaMoonveil — Disney Sparklink Stars English Translations";
+  history.replaceState(null, "", window.location.pathname);
 
   unitButtons.forEach((b) => b.classList.remove("active"));
   charButtons.forEach((b) => b.classList.remove("active"));
@@ -207,10 +232,10 @@ function renderArchive() {
       const chaptersHTML = story.chapters
         .map(
           (chTitle, idx) => `
-          <div class="chapter-item" onclick="openReader('${story.id}', ${idx})">
+          <a href="?story=${story.id}&ep=${idx + 1}" class="chapter-item" style="text-decoration:none;" onclick="event.preventDefault(); openReader('${story.id}', ${idx})">
             <span>${chTitle}</span>
             <span style="color:var(--accent);">Read →</span>
-          </div>
+          </a>
         `
         )
         .join("");
@@ -219,10 +244,10 @@ function renderArchive() {
         <article class="story-card">
           <div class="story-summary" onclick="toggleStoryChapters('${story.id}')">
             <div class="story-left">
-              ${story.banner ? `<img class="story-thumb" src="${story.banner}" alt="${story.title}" onerror="this.style.display='none'">` : ""}
+              ${story.banner ? `<img class="story-thumb" src="${story.banner}" alt="${story.title} (${story.characters.join(", ")}) English Translation" onerror="this.style.display='none'">` : ""}
               <div>
                 <div class="story-title">${story.title}</div>
-                <div class="story-tag">${story.category} • ${story.unit}</div>
+                <div class="story-tag">${story.category} • ${story.unit} • ${story.characters.join(", ")}</div>
               </div>
             </div>
             <span style="color:var(--text-muted); font-weight:700;">▾</span>
@@ -249,7 +274,7 @@ rulesModal.addEventListener("click", (e) => {
   if (e.target === rulesModal) rulesModal.hidden = true;
 });
 
-// 9. LECTOR A PÁGINA COMPLETA (SIN POP-UP)
+// 9. LECTOR A PÁGINA COMPLETA
 const directoryView = document.getElementById("directoryView");
 const readerPageView = document.getElementById("readerPageView");
 const readerContent = document.getElementById("readerContent");
@@ -285,6 +310,7 @@ async function openReader(storyId, chapterIndex) {
 function closeReaderPage() {
   readerPageView.hidden = true;
   directoryView.hidden = false;
+  document.title = "SatellaMoonveil — Disney Sparklink Stars English Translations";
   history.replaceState(null, "", window.location.pathname);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -298,7 +324,8 @@ function renderChapterReader() {
     return;
   }
 
-  history.replaceState(null, "", `#${activeStory.id}/${activeChapterIndex + 1}`);
+  history.replaceState(null, "", `?story=${activeStory.id}&ep=${activeChapterIndex + 1}`);
+  document.title = `${activeStory.title} — ${chapter.title} | Disney Sparklink Stars English Translation`;
 
   document.getElementById("readerStoryTitle").textContent = `${activeStory.title} • ${activeStory.unit}`;
   document.getElementById("readerChapterTitle").textContent = chapter.title;
