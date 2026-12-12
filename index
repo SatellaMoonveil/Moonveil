@@ -40,14 +40,20 @@
       </div>
     </section>
 
-    <!-- UNIT QUICK FILTERS -->
+    <!-- UNIT & CHARACTER QUICK FILTERS -->
     <section class="section-block">
-      <div class="section-label">✦ UNIT FILTERS ✦</div>
+      <div class="section-label">✦ FILTERS ✦</div>
       <div class="card unit-filter-card">
+        <div class="card-header-row">
+          <span class="card-mini-title">SELECT UNIT</span>
+          <button class="reset-filter-link" id="clearFiltersBtn" hidden>Reset filters</button>
+        </div>
+
+        <!-- 4 MAIN UNITS -->
         <div class="unit-grid" id="unitFilters">
           <button class="unit-btn" data-unit="Midveil">
             <div class="unit-avatar unit-midveil">
-              <img src="img/midveil.png" alt="Midveil" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <img src="img/units/midveil.png" alt="Midveil" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <span class="unit-fallback">M</span>
             </div>
             <span class="unit-name">Midveil</span>
@@ -55,7 +61,7 @@
 
           <button class="unit-btn" data-unit="Endelore">
             <div class="unit-avatar unit-endelore">
-              <img src="img/endelore.png" alt="Endelore" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <img src="img/units/endelore.png" alt="Endelore" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <span class="unit-fallback">E</span>
             </div>
             <span class="unit-name">Endelore</span>
@@ -63,19 +69,101 @@
 
           <button class="unit-btn" data-unit="UpBeats!">
             <div class="unit-avatar unit-upbeats">
-              <img src="img/upbeats.png" alt="UpBeats!" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <img src="img/units/upbeats.png" alt="UpBeats!" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <span class="unit-fallback">U!</span>
             </div>
             <span class="unit-name">UpBeats!</span>
           </button>
 
-          <button class="unit-btn" data-unit="AmaZing">
-            <div class="unit-avatar unit-amazing">
-              <img src="img/amazing.png" alt="AmaZing" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <span class="unit-fallback">AZ</span>
+          <button class="unit-btn" data-unit="aMazINC">
+            <div class="unit-avatar unit-amazinc">
+              <img src="img/units/amazinc.png" alt="aMazINC" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <span class="unit-fallback">aM</span>
             </div>
-            <span class="unit-name">AmaZing</span>
+            <span class="unit-name">aMazINC</span>
           </button>
+        </div>
+
+        <!-- CHARACTER SUB-FILTERS (aparecen al seleccionar una unidad) -->
+        <div class="character-drawer" id="characterDrawer" hidden>
+          <div class="drawer-divider"></div>
+          <div class="card-mini-title" id="selectedUnitLabel">UNIT MEMBERS</div>
+
+          <!-- Midveil: Elie, Ash, Rent -->
+          <div class="char-grid" data-unit-chars="Midveil" hidden>
+            <button class="char-btn" data-char="Elie">
+              <div class="char-avatar"><img src="img/chars/elie.png" alt="Elie" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>EL</span></div>
+              <span>Elie</span>
+            </button>
+            <button class="char-btn" data-char="Ash">
+              <div class="char-avatar"><img src="img/chars/ash.png" alt="Ash" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>AS</span></div>
+              <span>Ash</span>
+            </button>
+            <button class="char-btn" data-char="Rent">
+              <div class="char-avatar"><img src="img/chars/rent.png" alt="Rent" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>RE</span></div>
+              <span>Rent</span>
+            </button>
+          </div>
+
+          <!-- Endelore: Lisse, Chan, Nicolas, Sous -->
+          <div class="char-grid" data-unit-chars="Endelore" hidden>
+            <button class="char-btn" data-char="Lisse">
+              <div class="char-avatar"><img src="img/chars/lisse.png" alt="Lisse" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>LI</span></div>
+              <span>Lisse</span>
+            </button>
+            <button class="char-btn" data-char="Chan">
+              <div class="char-avatar"><img src="img/chars/chan.png" alt="Chan" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>CH</span></div>
+              <span>Chan</span>
+            </button>
+            <button class="char-btn" data-char="Nicolas">
+              <div class="char-avatar"><img src="img/chars/nicolas.png" alt="Nicolas" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>NI</span></div>
+              <span>Nicolas</span>
+            </button>
+            <button class="char-btn" data-char="Sous">
+              <div class="char-avatar"><img src="img/chars/sous.png" alt="Sous" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>SO</span></div>
+              <span>Sous</span>
+            </button>
+          </div>
+
+          <!-- UpBeats!: Neo, Hugh, Didi, Rasca, Ranka -->
+          <div class="char-grid" data-unit-chars="UpBeats!" hidden>
+            <button class="char-btn" data-char="Neo">
+              <div class="char-avatar"><img src="img/chars/neo.png" alt="Neo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>NE</span></div>
+              <span>Neo</span>
+            </button>
+            <button class="char-btn" data-char="Hugh">
+              <div class="char-avatar"><img src="img/chars/hugh.png" alt="Hugh" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>HU</span></div>
+              <span>Hugh</span>
+            </button>
+            <button class="char-btn" data-char="Didi">
+              <div class="char-avatar"><img src="img/chars/didi.png" alt="Didi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>DI</span></div>
+              <span>Didi</span>
+            </button>
+            <button class="char-btn" data-char="Rasca">
+              <div class="char-avatar"><img src="img/chars/rasca.png" alt="Rasca" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>RS</span></div>
+              <span>Rasca</span>
+            </button>
+            <button class="char-btn" data-char="Ranka">
+              <div class="char-avatar"><img src="img/chars/ranka.png" alt="Ranka" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>RK</span></div>
+              <span>Ranka</span>
+            </button>
+          </div>
+
+          <!-- aMazINC: Laughta, Shu, Noah -->
+          <div class="char-grid" data-unit-chars="aMazINC" hidden>
+            <button class="char-btn" data-char="Laughta">
+              <div class="char-avatar"><img src="img/chars/laughta.png" alt="Laughta" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>LA</span></div>
+              <span>Laughta</span>
+            </button>
+            <button class="char-btn" data-char="Shu">
+              <div class="char-avatar"><img src="img/chars/shu.png" alt="Shu" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>SH</span></div>
+              <span>Shu</span>
+            </button>
+            <button class="char-btn" data-char="Noah">
+              <div class="char-avatar"><img src="img/chars/noah.png" alt="Noah" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span>NO</span></div>
+              <span>Noah</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
