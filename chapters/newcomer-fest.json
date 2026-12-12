@@ -216,5 +216,143 @@
         "en": "What's that supposed to mean? Sounds exciting, though!\nJust as I thought, it looks like you're the only one who can help me."
       }
     ]
+  },
+  {
+    "title": "Episode 2: Ash's Unique Charm",
+    "location": "Training Camp / Dormitory",
+    "lines": [
+      {
+        "speaker": "Conductor",
+        "en": "Sorry to keep you waiting.\nI gathered some Spark Rides that might serve as a good reference for you, Ash, so let's check those out first."
+      },
+      {
+        "speaker": "Ash",
+        "en": "Come to think of it, this might be the first time I've watched another team's Spark Ride with you like this."
+      },
+      {
+        "speaker": "Conductor",
+        "en": "Do you not usually watch them very often?"
+      },
+      {
+        "speaker": "Ash",
+        "en": "I do watch them, though strictly just for fun or as a reference for Midveil as a whole. Watching them with my own solo in mind is a first."
+      },
+      {
+        "speaker": "Conductor",
+        "en": "I see."
+      },
+      {
+        "speaker": "Ash",
+        "en": "I'm actually starting to look forward to it. So, what kind of ride is it?"
+      },
+      {
+        "speaker": "Conductor",
+        "en": "It's a Spark Ride featuring riders who are a similar type to you, Ash."
+      },
+      {
+        "speaker": "Ash",
+        "en": "Similar to me? Who could it be?"
+      },
+      {
+        "speaker": "Conductor",
+        "en": "Didi and Ranka from UPbeats!, Laughta from aMazINC, and Nicolas from Endelore."
+      },
+      {
+        "speaker": "Ash",
+        "en": "That's a bit surprising. You know I'm the type who thinks things through, right?"
+      },
+      {
+        "speaker": "Conductor",
+        "en": "............"
+      },
+      {
+        "speaker": "Ash",
+        "en": "I think Ranka and Laughta are that same type, just like me."
+      },
+      {
+        "speaker": "narration",
+        "en": "(Watching Ranka and Laughta's performance)."
+      },
+      {
+        "speaker": "Ash",
+        "en": "As for Didi and Nicolas, I feel like they're more instinct-driven. The type to push through using sheer power and guts."
+      },
+      {
+        "speaker": "narration",
+        "en": "(Watching Didi and Nicolas's performance)."
+      },
+      {
+        "speaker": "Conductor",
+        "en": "Nicolas only makes it look that way, but he's actually quite the thoughtful type."
+      },
+      {
+        "speaker": "Ash",
+        "en": "Huh? Even though he doesn't seem like it at all... Could it be that he's doing that on purpose too...?"
+      },
+      {
+        "speaker": "Conductor",
+        "en": "Yes. Because he values protecting his bonds above all else."
+      },
+      {
+        "speaker": "Ash",
+        "en": "I see...\nIn that case, does that mean only Didi is the exact opposite type from me?"
+      },
+      {
+        "speaker": "Conductor",
+        "en": "Actually, Didi's the one who's just like you."
+      },
+      {
+        "speaker": "Ash",
+        "en": "Aren't you holding back less than before?"
+      },
+      {
+        "speaker": "Conductor",
+        "en": "Wouldn't it be ruder if I held back?"
+      },
+      {
+        "speaker": "Ash",
+        "en": "Well, I don't mind. Let's get right to it, then.\n............Yeah, this is a great reference.\nIn particular, their use of spotlights is outstanding."
+      },
+      {
+        "speaker": "Conductor",
+        "en": "If you think it'll help, Ash, it might be good to incorporate that too."
+      },
+      {
+        "speaker": "Ash",
+        "en": "Yeah, I'll do that.\nI see. So Didi is here.......\nWhoa. Laughta's movements are amazing. Catching the beat right there.......\nRanka's versatility is really something to learn from. Still, even I.......\nNicolas is really good at using his unique Techgic. I could pull that off too...... no, my unique Techgic probably isn't suited for this kind of stage."
+      },
+      {
+        "speaker": "Conductor",
+        "en": "(He's moving his body while watching the video. He really loves Spark Ride, doesn't he?)\nAlso, the four of you have something in common."
+      },
+      {
+        "speaker": "Ash",
+        "en": "Something in common?"
+      },
+      {
+        "speaker": "Conductor",
+        "en": "You all believe you're the best, and you know how to bring out your charm to the fullest.\nNot just as a team, but as individuals."
+      },
+      {
+        "speaker": "Ash",
+        "en": "............Oh!\nI see....... I was always focused on showing off Midveil's charm to the fullest.\nBut this time is different. Since it's a solo ride, I need a charm that belongs only to me and fits the song......."
+      },
+      {
+        "speaker": "Conductor",
+        "en": "Did you come up with some good moves?"
+      },
+      {
+        "speaker": "Ash",
+        "en": "Yeah, I thought of something. Though I'm not sure if it's any good yet......."
+      },
+      {
+        "speaker": "Conductor",
+        "en": "If you want to try it, let's give it a shot."
+      },
+      {
+        "speaker": "Ash",
+        "en": "Right.\nEven if it doesn't work out, you'll figure something out for me, so I'll give it a try.\nYou're pretty lucky, too. After all, you get to watch the Ride for my solo song before anyone else.\nEnjoy it to the fullest."
+      }
+    ]
   }
 ]
