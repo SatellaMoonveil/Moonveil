@@ -32,6 +32,19 @@
       "Episode 1: Just as I Am"
     ]
   },
+    {
+    "id": "canvas-of-beginnings",
+    "title": "Canvas of Beginnings",
+    "category": "Event",
+    "unit": "UpBeats!",
+    "characters": ["Neo", "Didi", "Hugh", "Rasca", "Ranka"],
+    "banner": "img/banners/canvas-of-beginnings.webp",
+    "file": "chapters/canvas-of-beginnings.json",
+    "isLatest": false,
+    "chapters": [
+      "Episode 1: Memories of a New Departure"
+    ]
+  },
   {
     "id": "newcomer-fest",
     "title": "Newcomer Fest",
