@@ -92,7 +92,7 @@ function renderLatestUpdate() {
   latestCard.innerHTML = `
     <div class="latest-info">
       <span class="section-label">LATEST UPDATE ✦</span>
-      <h3>${latestStory.title}</h3>
+      <h3><a href="stories/${latestStory.id}.html" class="story-title-link">${latestStory.title}</a></h3>
       <div class="latest-chapter">${lastChapTitle}</div>
       <div class="latest-chars">Featuring: ${latestStory.characters.join(", ")}</div>
       <button class="latest-link" onclick="openReader('${latestStory.id}', ${lastChapIndex})">
@@ -251,7 +251,9 @@ function renderArchive() {
             <div class="story-left">
               ${story.banner ? `<img class="story-thumb" src="${story.banner}" alt="${story.title} (${story.characters.join(", ")}) English Translation" onerror="this.style.display='none'">` : ""}
               <div>
-                <div class="story-title">${story.title}</div>
+                <div class="story-title">
+                  <a href="stories/${story.id}.html" class="story-title-link" onclick="event.stopPropagation()">${story.title}</a>
+                </div>
                 <div class="story-tag">${story.category} • ${story.unit} • ${story.characters.join(", ")}</div>
               </div>
             </div>
