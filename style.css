@@ -339,6 +339,8 @@ body {
   background: var(--surface-soft);
   flex-shrink: 0;
   border: 1px solid var(--border);
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
 }
 
 /* CATEGORY PILLS */
@@ -420,6 +422,8 @@ body {
   background: var(--surface-soft);
   flex-shrink: 0;
   border: 1px solid var(--border);
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
 }
 
 .story-title {
@@ -453,10 +457,16 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   cursor: pointer;
   color: var(--text);
   font-weight: 600;
   font-size: 0.9rem;
+}
+
+.chapter-item span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .chapter-item:hover {
