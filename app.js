@@ -4,6 +4,7 @@ let currentUnit = null;
 let currentChar = null;
 let currentCategory = "All";
 let searchQuery = "";
+let expandedStoryId = null;
 
 let activeStory = null;
 let activeChapterIndex = 0;
@@ -57,9 +58,10 @@ function checkInitialRoute() {
     const targetStory = storiesData.find((s) => s.id === queryStory);
     if (targetStory) {
       searchQuery = targetStory.title.toLowerCase();
+      expandedStoryId = targetStory.id;
       document.getElementById("searchInput").value = targetStory.title;
       document.getElementById("clearSearch").hidden = false;
-      document.title = `${targetStory.title} (${targetStory.characters.join(", ")}) — Disney Sparklink Stars English Translation`;
+      document.title = `${targetStory.title} (${targetStory.characters.join(", ")}) — Moonveil Translations`;
       renderArchive();
     }
     return;
@@ -156,9 +158,10 @@ function resetAllFilters() {
   currentChar = null;
   currentCategory = "All";
   searchQuery = "";
+  expandedStoryId = null;
   document.getElementById("searchInput").value = "";
   document.getElementById("clearSearch").hidden = true;
-  document.title = "SatellaMoonveil — Disney Sparklink Stars English Translations";
+  document.title = "Moonveil Translations — Disney Sparklink Stars English Translations";
   history.replaceState(null, "", window.location.pathname);
 
   unitButtons.forEach((b) => b.classList.remove("active"));
@@ -196,11 +199,12 @@ searchInput.addEventListener("input", (e) => {
 clearSearch.addEventListener("click", () => {
   searchInput.value = "";
   searchQuery = "";
+  expandedStoryId = null;
   clearSearch.hidden = true;
   renderArchive();
 });
 
-// 7. RENDERIZAR LISTA DE HISTORIAS FILTRADAS
+// 7. RENDERIZAR LISTA DE HISTORIAS FILTRADAS (PLEGADAS POR DEFECTO)
 function renderArchive() {
   const archiveList = document.getElementById("archiveList");
   const storyCount = document.getElementById("storyCount");
@@ -229,6 +233,7 @@ function renderArchive() {
 
   archiveList.innerHTML = filtered
     .map((story) => {
+      const isExpanded = expandedStoryId === story.id;
       const chaptersHTML = story.chapters
         .map(
           (chTitle, idx) => `
@@ -250,9 +255,9 @@ function renderArchive() {
                 <div class="story-tag">${story.category} • ${story.unit} • ${story.characters.join(", ")}</div>
               </div>
             </div>
-            <span style="color:var(--text-muted); font-weight:700;">▾</span>
+            <span id="arrow-${story.id}" style="color:var(--text-muted); font-weight:700;">${isExpanded ? "▴" : "▾"}</span>
           </div>
-          <div class="chapter-list" id="chaps-${story.id}">
+          <div class="chapter-list" id="chaps-${story.id}" ${isExpanded ? "" : "hidden"}>
             ${chaptersHTML}
           </div>
         </article>
@@ -263,7 +268,14 @@ function renderArchive() {
 
 function toggleStoryChapters(storyId) {
   const el = document.getElementById(`chaps-${storyId}`);
-  if (el) el.hidden = !el.hidden;
+  const arrow = document.getElementById(`arrow-${storyId}`);
+  if (!el) return;
+
+  el.hidden = !el.hidden;
+  expandedStoryId = el.hidden ? null : storyId;
+  if (arrow) {
+    arrow.textContent = el.hidden ? "▾" : "▴";
+  }
 }
 
 // 8. MODAL DE REGLAS
@@ -310,7 +322,7 @@ async function openReader(storyId, chapterIndex) {
 function closeReaderPage() {
   readerPageView.hidden = true;
   directoryView.hidden = false;
-  document.title = "SatellaMoonveil — Disney Sparklink Stars English Translations";
+  document.title = "Moonveil Translations — Disney Sparklink Stars English Translations";
   history.replaceState(null, "", window.location.pathname);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -325,7 +337,7 @@ function renderChapterReader() {
   }
 
   history.replaceState(null, "", `?story=${activeStory.id}&ep=${activeChapterIndex + 1}`);
-  document.title = `${activeStory.title} — ${chapter.title} | Disney Sparklink Stars English Translation`;
+  document.title = `${activeStory.title} — ${chapter.title} | Moonveil Translations`;
 
   document.getElementById("readerStoryTitle").textContent = `${activeStory.title} • ${activeStory.unit}`;
   document.getElementById("readerChapterTitle").textContent = chapter.title;
