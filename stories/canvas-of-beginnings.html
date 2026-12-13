@@ -1,1 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canvas of Beginnings (UPbeats!) — Disney Sparklink Stars English Translation | Moonveil Translations</title>
+  <meta name="description" content="Read the English fan translation of Canvas of Beginnings featuring Neo, Didi, Hugh, Rasca, and Ranka from UPbeats! in Disney Sparklink Stars." />
+  <meta name="keywords" content="Disney Sparklink Stars, Canvas of Beginnings, UPbeats!, Neo, Didi, Hugh, Rasca, Ranka, English translation, fan translation" />
+  <link rel="canonical" href="https://satellamoonveil.github.io/Moonveil/stories/canvas-of-beginnings.html" />
 
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="Moonveil Translations" />
+  <meta property="og:title" content="Canvas of Beginnings (UPbeats!) — Disney Sparklink Stars English Translation" />
+  <meta property="og:description" content="Read the English fan translation of Canvas of Beginnings featuring Neo, Didi, Hugh, Rasca, and Ranka from UPbeats!." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://satellamoonveil.github.io/Moonveil/stories/canvas-of-beginnings.html" />
+  <meta property="og:image" content="https://satellamoonveil.github.io/Moonveil/img/banners/canvas-of-beginnings.webp" />
+
+  <link rel="stylesheet" href="../style.css?v=6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <a href="../" class="brand">SATELLAMOONVEIL ☾</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      ☀ Light mode
+    </button>
+  </header>
+
+  <main class="container">
+    <div class="reader-top-bar">
+      <a href="../" class="back-dir-btn" style="text-decoration:none;">← Back to Directory</a>
+    </div>
+
+    <article class="card">
+      <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:20px;">
+        <img
+          src="../img/banners/canvas-of-beginnings.webp"
+          alt="Canvas of Beginnings (UPbeats!) English Translation"
+          style="width:100%; max-height:220px; object-fit:cover; border-radius:14px; border:1px solid var(--border);"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <span class="section-label">EVENT • UPBEATS!</span>
+          <h1 class="reader-article-title" style="margin-bottom:8px;">Canvas of Beginnings</h1>
+          <p style="color:var(--text-muted); font-size:0.92rem;">
+            <strong>Featuring:</strong> Neo, Didi, Hugh, Rasca, Ranka<br />
+            <strong>Translation:</strong> MTL + human editing for natural English flow by SatellaMoonveil.
+          </p>
+        </div>
+      </div>
+
+      <div class="drawer-divider"></div>
+      <h2 class="card-mini-title" style="margin-bottom:12px;">CHAPTER LIST</h2>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a href="../?story=canvas-of-beginnings&ep=1" class="chapter-item" style="text-decoration:none;">
+          <span>Episode 1: Memories of a New Departure</span>
+          <span style="color:var(--accent);">Read →</span>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>Unofficial fan archive by SatellaMoonveil • Not affiliated with Disney or coly.</p>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem("satella_theme") || "dark";
+    htmlEl.setAttribute("data-theme", savedTheme);
+    themeToggle.textContent = savedTheme === "dark" ? "☀ Light mode" : "☾ Dark mode";
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      htmlEl.setAttribute("data-theme", next);
+      localStorage.setItem("satella_theme", next);
+      themeToggle.textContent = next === "dark" ? "☀ Light mode" : "☾ Dark mode";
+    });
+  </script>
+</body>
+</html>
