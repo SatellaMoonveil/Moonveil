@@ -1,5 +1,18 @@
 [
   {
+    "id": "the-perfect-prince",
+    "title": "The Perfect Prince",
+    "category": "Sparkrider Memory",
+    "unit": "Midveil",
+    "characters": ["Elie", "Rent", "Ash"],
+    "banner": "img/banners/the-perfect-prince.webp",
+    "file": "chapters/the-perfect-prince.json",
+    "isLatest": true,
+    "chapters": [
+      "Episode 1: Just as I Am"
+    ]
+  },
+  {
     "id": "newcomer-fest",
     "title": "Newcomer Fest",
     "category": "Event",
@@ -7,7 +20,7 @@
     "characters": ["Ash", "Elie"],
     "banner": "img/banners/NewComerFesAsh.webp",
     "file": "chapters/newcomer-fest.json",
-    "isLatest": true,
+    "isLatest": false,
     "chapters": [
       "Episode 1: My Ideal Form",
       "Episode 2: Ash's Unique Charm",
