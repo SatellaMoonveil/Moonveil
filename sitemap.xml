@@ -5,19 +5,19 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://satellamoonveil.github.io/Moonveil/?story=newcomer-fest</loc>
-    <priority>0.8</priority>
+    <loc>https://satellamoonveil.github.io/Moonveil/stories/canvas-of-beginnings.html</loc>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://satellamoonveil.github.io/Moonveil/?story=the-perfect-prince</loc>
-    <priority>0.8</priority>
+    <loc>https://satellamoonveil.github.io/Moonveil/stories/elie-mini-stories.html</loc>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://satellamoonveil.github.io/Moonveil/?story=elie-mini-stories</loc>
-    <priority>0.8</priority>
+    <loc>https://satellamoonveil.github.io/Moonveil/stories/the-perfect-prince.html</loc>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://satellamoonveil.github.io/Moonveil/?story=canvas-of-beginnings</loc>
-    <priority>0.8</priority>
+    <loc>https://satellamoonveil.github.io/Moonveil/stories/newcomer-fest.html</loc>
+    <priority>0.9</priority>
   </url>
 </urlset>
