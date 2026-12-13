@@ -334,10 +334,11 @@ body {
   width: 230px;
   height: 92px;
   border-radius: 12px;
-  object-fit: contain;
-  background: transparent;
+  object-fit: cover;
+  object-position: center 25%;
+  background: var(--surface-soft);
   flex-shrink: 0;
-  border: none;
+  border: 1px solid var(--border);
 }
 
 /* CATEGORY PILLS */
@@ -414,10 +415,11 @@ body {
   width: 220px;
   height: 88px;
   border-radius: 12px;
-  object-fit: contain;
-  background: transparent;
+  object-fit: cover;
+  object-position: center 25%;
+  background: var(--surface-soft);
   flex-shrink: 0;
-  border: none;
+  border: 1px solid var(--border);
 }
 
 .story-title {
@@ -728,8 +730,7 @@ body {
   }
   .latest-banner {
     width: 100%;
-    height: auto;
-    max-height: 120px;
+    height: 110px;
   }
   .story-left {
     flex-direction: column;
@@ -739,7 +740,7 @@ body {
   .story-thumb {
     width: 100%;
     max-width: 240px;
-    height: auto;
+    height: 96px;
   }
 }
 
