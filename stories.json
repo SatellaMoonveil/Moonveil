@@ -7,7 +7,7 @@
     "characters": ["Elie", "Rent", "Ash"],
     "banner": "img/banners/the-perfect-prince.webp",
     "file": "chapters/the-perfect-prince.json",
-    "isLatest": true,
+    "isLatest": false,
     "chapters": [
       "Episode 1: Just as I Am"
     ]
@@ -20,7 +20,7 @@
     "characters": ["Ash", "Elie"],
     "banner": "img/banners/NewComerFesAsh.webp",
     "file": "chapters/newcomer-fest.json",
-    "isLatest": false,
+    "isLatest": true,
     "chapters": [
       "Episode 1: My Ideal Form",
       "Episode 2: Ash's Unique Charm",
