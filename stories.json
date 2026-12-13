@@ -1,5 +1,25 @@
 [
   {
+    "id": "elie-mini-stories",
+    "title": "Elie's Mini Stories",
+    "category": "Sparkrider Personal",
+    "unit": "Midveil",
+    "characters": ["Elie"],
+    "banner": "img/banners/elie-mini-stories.webp",
+    "file": "chapters/elie-mini-stories.json",
+    "isLatest": false,
+    "chapters": [
+      "Episode 0",
+      "Episode 1",
+      "Episode 2",
+      "Episode 3",
+      "Episode 4",
+      "Episode 5",
+      "Episode 6",
+      "Episode 7"
+    ]
+  },
+  {
     "id": "the-perfect-prince",
     "title": "The Perfect Prince",
     "category": "Sparkrider Memory",
