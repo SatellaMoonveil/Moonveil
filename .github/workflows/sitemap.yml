@@ -1,12 +1,12 @@
-name: Update Sitemap
+name: Build Story Pages & Sitemap
 
 on:
   push:
     branches:
       - main
     paths:
-      - 'stories/**'
       - 'stories.json'
+      - 'stories/**'
       - 'index.html'
   workflow_dispatch:
 
@@ -14,13 +14,136 @@ permissions:
   contents: write
 
 jobs:
-  build-sitemap:
+  build-site:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Generate HTML pages from stories.json
+        run: |
+          python3 - <<'EOF'
+          import json, os, html
+
+          with open("stories.json", "r", encoding="utf-8") as f:
+              stories = json.load(f)
+
+          os.makedirs("stories", exist_ok=True)
+          base_url = "https://satellamoonveil.github.io/Moonveil"
+
+          for s in stories:
+              sid = s["id"]
+              title = s["title"]
+              unit = s.get("unit", "")
+              category = s.get("category", "")
+              chars = ", ".join(s.get("characters", []))
+              banner = s.get("banner", "")
+              chapters = s.get("chapters", [])
+
+              page_title = f"{title} ({unit}) — Disney Sparklink Stars English Translation | Moonveil Translations"
+              desc = f"Read the English fan translation of {title} ({category}) featuring {chars} from {unit} in Disney Sparklink Stars."
+              keywords = f"Disney Sparklink Stars, {title}, {unit}, {chars}, {category}, English translation, fan translation"
+              canonical = f"{base_url}/stories/{sid}.html"
+              og_image = f"{base_url}/{banner}" if banner else ""
+
+              og_image_tag = f'  <meta property="og:image" content="{html.escape(og_image)}" />\n' if og_image else ""
+              banner_html = ""
+              if banner:
+                  banner_html = f'''        <img
+                    src="../{html.escape(banner)}"
+                    alt="{html.escape(title)} English Translation"
+                    style="width:100%; max-height:220px; object-fit:cover; object-position:center 25%; border-radius:14px; border:1px solid var(--border);"
+                    onerror="this.style.display='none'"
+                  />\n'''
+
+              chapters_html = ""
+              for idx, ch in enumerate(chapters, start=1):
+                  chapters_html += f'''        <a href="../?story={html.escape(sid)}&ep={idx}" class="chapter-item" style="text-decoration:none;">
+                    <span>{html.escape(ch)}</span>
+                    <span style="color:var(--accent);">Read →</span>
+                  </a>\n'''
+
+              content = f'''<!DOCTYPE html>
+          <html lang="en" data-theme="dark">
+          <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>{html.escape(page_title)}</title>
+            <meta name="description" content="{html.escape(desc)}" />
+            <meta name="keywords" content="{html.escape(keywords)}" />
+            <link rel="canonical" href="{html.escape(canonical)}" />
+
+            <!-- Open Graph -->
+            <meta property="og:site_name" content="Moonveil Translations" />
+            <meta property="og:title" content="{html.escape(title)} ({html.escape(unit)}) — Disney Sparklink Stars English Translation" />
+            <meta property="og:description" content="{html.escape(desc)}" />
+            <meta property="og:type" content="article" />
+            <meta property="og:url" content="{html.escape(canonical)}" />
+          {og_image_tag}  <link rel="stylesheet" href="../style.css?v=7" />
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+          </head>
+          <body>
+            <div class="starfield" aria-hidden="true"></div>
+
+            <header class="navbar">
+              <a href="../" class="brand">SATELLAMOONVEIL ☾</a>
+              <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                ☀ Light mode
+              </button>
+            </header>
+
+            <main class="container">
+              <div class="reader-top-bar">
+                <a href="../" class="back-dir-btn" style="text-decoration:none;">← Back to Directory</a>
+              </div>
+
+              <article class="card">
+                <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:20px;">
+          {banner_html}        <div>
+                    <span class="section-label">{html.escape(category.upper())} • {html.escape(unit.upper())}</span>
+                    <h1 class="reader-article-title" style="margin-bottom:8px;">{html.escape(title)}</h1>
+                    <p style="color:var(--text-muted); font-size:0.92rem;">
+                      <strong>Featuring:</strong> {html.escape(chars)}<br />
+                      <strong>Translation:</strong> MTL + human editing for natural English flow by SatellaMoonveil.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="drawer-divider"></div>
+                <h2 class="card-mini-title" style="margin-bottom:12px;">CHAPTER LIST</h2>
+
+                <div style="display:flex; flex-direction:column; gap:10px;">
+          {chapters_html}      </div>
+              </article>
+            </main>
+
+            <footer class="footer">
+              <p>Unofficial fan archive by SatellaMoonveil • Not affiliated with Disney or coly.</p>
+            </footer>
+
+            <script>
+              const themeToggle = document.getElementById("themeToggle");
+              const htmlEl = document.documentElement;
+              const savedTheme = localStorage.getItem("satella_theme") || "dark";
+              htmlEl.setAttribute("data-theme", savedTheme);
+              themeToggle.textContent = savedTheme === "dark" ? "☀ Light mode" : "☾ Dark mode";
+              themeToggle.addEventListener("click", () => {{
+                const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                htmlEl.setAttribute("data-theme", next);
+                localStorage.setItem("satella_theme", next);
+                themeToggle.textContent = next === "dark" ? "☀ Light mode" : "☾ Dark mode";
+              }});
+            </script>
+          </body>
+          </html>
+          '''
+              with open(f"stories/{sid}.html", "w", encoding="utf-8") as out:
+                  out.write(content)
+          EOF
 
       - name: Generate sitemap.xml
         run: |
@@ -52,12 +175,12 @@ jobs:
 
           echo "</urlset>" >> sitemap.xml
 
-      - name: Commit and push sitemap.xml
+      - name: Commit and push generated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
+          git add stories/*.html sitemap.xml
           if ! git diff --cached --quiet; then
-            git commit -m "chore: auto-update sitemap.xml"
+            git commit -m "chore: auto-generate story pages and sitemap"
             git push
           fi
