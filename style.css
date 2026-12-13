@@ -431,6 +431,16 @@ body {
   font-size: 1.08rem;
 }
 
+.story-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.story-title-link:hover {
+  color: var(--accent);
+}
+
 .story-tag {
   font-size: 0.74rem;
   font-weight: 700;
