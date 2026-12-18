@@ -32,7 +32,7 @@
       "Episode 1: Just as I Am"
     ]
   },
-    {
+  {
     "id": "canvas-of-beginnings",
     "title": "Canvas of Beginnings",
     "category": "Event",
@@ -59,20 +59,20 @@
       "Episode 2: Ash's Unique Charm",
       "Episode 3: There Is Only One Person I Can Give It To"
     ]
-  }
+  },
   {
-  "id": "luminous-collection",
-  "title": "Luminous Collection",
-  "category": "Event",
-  "unit": "UpBeats!",
-  "units": ["UpBeats!", "Endelore"],
-  "characters": ["Neo", "Didi", "Hugh", "Rasca", "Ranka"],
-  "banner": "img/banners/luminous-collection.webp",
-  "file": "chapters/luminous-collection.json",
-  "isLatest": true,
-  "chapters": [
-    "Episode 1: Growth and Stagnation",
-    "Episode 2: Rasca Can Do It on His Own"
-  ]
-}
+    "id": "luminous-collection",
+    "title": "Luminous Collection",
+    "category": "Event",
+    "unit": "UpBeats!",
+    "units": ["UpBeats!", "Endelore"],
+    "characters": ["Neo", "Didi", "Hugh", "Rasca", "Ranka"],
+    "banner": "img/banners/luminous-collection.webp",
+    "file": "chapters/luminous-collection.json",
+    "isLatest": true,
+    "chapters": [
+      "Episode 1: Growth and Stagnation",
+      "Episode 2: Rasca Can Do It on His Own"
+    ]
+  }
 ]
