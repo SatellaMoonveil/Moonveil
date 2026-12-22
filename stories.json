@@ -70,14 +70,16 @@
     "title": "Luminous Collection",
     "category": "Event",
     "unit": "UpBeats!",
-    "units": ["UpBeats!", "Endelore"],
-    "characters": ["Neo", "Didi", "Hugh", "Rasca", "Ranka"],
+    "units": ["UpBeats!", "Endelore", "aMazINC"],
+    "characters": ["Neo", "Didi", "Hugh", "Rasca", "Ranka", "Nicolas", "Sous", "Laughta"],
     "banner": "img/banners/luminous-collection.webp",
     "file": "chapters/luminous-collection.json",
     "isLatest": true,
     "chapters": [
       "Episode 1: Growth and Stagnation",
-      "Episode 2: Rasca Can Do It on His Own"
+      "Episode 2: Rasca Can Do It on His Own",
+      "Episode 3: Assembling Surasura!",
+      "Episode 4: You Can Just Leave It to Me"
     ]
   }
 ]
