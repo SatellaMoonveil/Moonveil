@@ -5,210 +5,55 @@
     "location": "Stage / Dressing Room / Venue Backstage Hallway / Studio Radia Lounge",
     "image": "",
     "lines": [
-      {
-        "speaker": "Narration",
-        "en": "[Location: Stage]"
-      },
-      {
-        "speaker": "Audience",
-        "en": "(Cheering)"
-      },
-      {
-        "speaker": "Audience",
-        "en": "Neo, you're as cool as ever!"
-      },
-      {
-        "speaker": "Neo",
-        "en": "Haha! Thank you, everyone!"
-      },
-      {
-        "speaker": "Audience",
-        "en": "Didi! Loving the energy today!"
-      },
-      {
-        "speaker": "Didi",
-        "en": "Of course! Because I am, because I alone am, UPbeats!'s Mr. Perfect! Didi Cedric Bird!"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "(Alright. The crowd's energy is off the charts today.)"
-      },
-      {
-        "speaker": "Ranka",
-        "en": "Rasca, ready to go~?"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "Yeah, leave it to me, Ranka."
-      },
-      {
-        "speaker": "Audience",
-        "en": "Here they come! It's Rasca and Ranka!"
-      },
-      {
-        "speaker": "Audience",
-        "en": "(Cheers)"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "(Not too long ago, I thought I had to handle the staging all by myself.)\n(But things are different now.)\n(I trust my teammates, and I rely on them.)\n(This is where I belong. I really do have a place here in UPbeats!)"
-      },
-      {
-        "speaker": "Audience",
-        "en": "(Loud cheers)"
-      },
-      {
-        "speaker": "Conductor",
-        "en": "............"
-      },
-      {
-        "speaker": "Narration",
-        "en": "[Location: Dressing Room]"
-      },
-      {
-        "speaker": "Neo",
-        "en": "Great show today, everyone! That crowd was wild!"
-      },
-      {
-        "speaker": "Hugh",
-        "en": "Rasca's directing was amazing. You totally nailed it."
-      },
-      {
-        "speaker": "Rasca",
-        "en": "You're giving me too much credit, Hugh.\nBesides, it wasn't just me. It's something we all came up with together, right?"
-      },
-      {
-        "speaker": "Ranka",
-        "en": "Hehehe. That's true~."
-      },
-      {
-        "speaker": "Didi",
-        "en": "Still, Rasca has been on a real roll lately.\nIt feels like no matter what he does, it always turns out great."
-      },
-      {
-        "speaker": "Rasca",
-        "en": "I can't take all the credit, you know.\nIt's because everyone in UPbeats! is here with me that everything goes so well."
-      },
-      {
-        "speaker": "Neo & Didi",
-        "en": "............"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "Everyone who gave me a place to belong, when I always thought I didn't have one.\nThat feeling is connected to my Ride."
-      },
-      {
-        "speaker": "Conductor",
-        "en": "(In the past, Rasca could be a bit self-centered, always trying to protect his own spot.)\n(But the Rasca of today is different.)\n(He's started opening up and relying on the team, and he's grown so much for the better.)\n(But...)"
-      },
-      {
-        "speaker": "Neo",
-        "en": "Oh, that's right!\nThere's going to be an interesting event at the Wind Stage soon.\nNormally we do our Rides as a team, but this time is different.\nEveryone performs on their own. It's a solo Sparai."
-      },
-      {
-        "speaker": "Didi",
-        "en": "Hmm... Not as a team, but solo?\nThat actually sounds pretty fun for a change."
-      },
-      {
-        "speaker": "Neo",
-        "en": "So, we got an inquiry asking for 3 members from UPbeats! to participate...\nDoes anyone want to do it?"
-      },
-      {
-        "speaker": "Ranka",
-        "en": "Neo, that's no way to ask~."
-      },
-      {
-        "speaker": "Neo",
-        "en": "Huh?"
-      },
-      {
-        "speaker": "Ranka",
-        "en": "I mean, if everyone says they want to participate, you'll just try to give up your spot, right~?\nEven though you actually want to be in it too~."
-      },
-      {
-        "speaker": "Neo",
-        "en": "Oh man. You caught me, huh?"
-      },
-      {
-        "speaker": "Ranka",
-        "en": "Let's go back and decide by drawing lots~. That way, no hard feelings~."
-      },
-      {
-        "speaker": "Neo",
-        "en": "Fair enough. In that case…"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "Hey, Neo. Do you have a moment?"
-      },
-      {
-        "speaker": "Neo",
-        "en": "What's up, Rasca?"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "I'm going to pass this time."
-      },
-      {
-        "speaker": "Neo",
-        "en": "Huh?"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "Oh, don't get me wrong. I'm not giving up my spot just to be considerate.\nIt's because I want to do a Ride with the team.\nI'm not really interested in a solo stage."
-      },
-      {
-        "speaker": "Neo",
-        "en": "But I'm sure it'll be fun if you do it, you know?"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "Then you guys can just enjoy it twice as much on my behalf."
-      },
-      {
-        "speaker": "Neo",
-        "en": "……I see. Yeah! Got it!"
-      },
-      {
-        "speaker": "Conductor",
-        "en": "(I knew it.)\n(Rasca has started relying on everyone.)\n(But on the flip side, he's become a bit too dependent on UPbeats!)\n(If this keeps up, Rasca's growth will……)"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "Hm? What's wrong, Conductor?"
-      },
-      {
-        "speaker": "Conductor",
-        "en": "No, it's nothing."
-      },
-      {
-        "speaker": "Narration",
-        "en": "[Location: Venue Backstage Hallway]"
-      },
-      {
-        "speaker": "Conductor",
-        "en": "(What should I do……)\n(UPbeats! is doing really well right now.)\n(If I say the wrong thing and ruin the momentum...)"
-      },
-      {
-        "speaker": "Unknown",
-        "en": "Um, excuse me. You're the Conductor of Studio Radia, right?"
-      },
-      {
-        "speaker": "Conductor",
-        "en": "Yes. What can I do for you?"
-      },
-      {
-        "speaker": "Unknown",
-        "en": "Actually, I have an urgent favor to ask of you…"
-      },
-      {
-        "speaker": "Narration",
-        "en": "[Location: Studio Radia Lounge]"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "An offer for me from GLORIERA?"
-      }
+      { "speaker": "Narration", "en": "[Location: Stage]" },
+      { "speaker": "Audience", "en": "(Cheering)\nNeo, you're as cool as ever!" },
+      { "speaker": "Neo", "en": "Haha! Thank you, everyone!" },
+      { "speaker": "Audience", "en": "Didi! Loving the energy today!" },
+      { "speaker": "Didi", "en": "Of course! Because I am, because I alone am, UPbeats!'s Mr. Perfect! Didi Cedric Bird!" },
+      { "speaker": "Rasca", "en": "(Alright. The crowd's energy is off the charts today.)" },
+      { "speaker": "Ranka", "en": "Rasca, ready to go~?" },
+      { "speaker": "Rasca", "en": "Yeah, leave it to me, Ranka." },
+      { "speaker": "Audience", "en": "Here they come! It's Rasca and Ranka!\n(Cheers)" },
+      { "speaker": "Rasca", "en": "(Not too long ago, I thought I had to handle the staging all by myself.)\n(But things are different now.)\n(I trust my teammates, and I rely on them.)\n(This is where I belong. I really do have a place here in UPbeats!)" },
+      { "speaker": "Audience", "en": "(Loud cheers)" },
+      { "speaker": "Conductor", "en": "............" },
+      { "speaker": "Narration", "en": "[Location: Dressing Room]" },
+      { "speaker": "Neo", "en": "Great show today, everyone! That crowd was wild!" },
+      { "speaker": "Hugh", "en": "Rasca's directing was amazing. You totally nailed it." },
+      { "speaker": "Rasca", "en": "You're giving me too much credit, Hugh.\nBesides, it wasn't just me. It's something we all came up with together, right?" },
+      { "speaker": "Ranka", "en": "Hehehe. That's true~." },
+      { "speaker": "Didi", "en": "Still, Rasca has been on a real roll lately.\nIt feels like no matter what he does, it always turns out great." },
+      { "speaker": "Rasca", "en": "I can't take all the credit, you know.\nIt's because everyone in UPbeats! is here with me that everything goes so well." },
+      { "speaker": "Neo & Didi", "en": "............" },
+      { "speaker": "Rasca", "en": "Everyone who gave me a place to belong, when I always thought I didn't have one.\nThat feeling is connected to my Ride." },
+      { "speaker": "Conductor", "en": "(In the past, Rasca could be a bit self-centered, always trying to protect his own spot.)\n(But the Rasca of today is different.)\n(He's started opening up and relying on the team, and he's grown so much for the better.)\n(But...)" },
+      { "speaker": "Neo", "en": "Oh, that's right!\nThere's going to be an interesting event at the Wind Stage soon.\nNormally we do our Rides as a team, but this time is different.\nEveryone performs on their own. It's a solo Sparai." },
+      { "speaker": "Didi", "en": "Hmm... Not as a team, but solo?\nThat actually sounds pretty fun for a change." },
+      { "speaker": "Neo", "en": "So, we got an inquiry asking for 3 members from UPbeats! to participate...\nDoes anyone want to do it?" },
+      { "speaker": "Ranka", "en": "Neo, that's no way to ask~." },
+      { "speaker": "Neo", "en": "Huh?" },
+      { "speaker": "Ranka", "en": "I mean, if everyone says they want to participate, you'll just try to give up your spot, right~?\nEven though you actually want to be in it too~." },
+      { "speaker": "Neo", "en": "Oh man. You caught me, huh?" },
+      { "speaker": "Ranka", "en": "Let's go back and decide by drawing lots~. That way, no hard feelings~." },
+      { "speaker": "Neo", "en": "Fair enough. In that case…" },
+      { "speaker": "Rasca", "en": "Hey, Neo. Do you have a moment?" },
+      { "speaker": "Neo", "en": "What's up, Rasca?" },
+      { "speaker": "Rasca", "en": "I'm going to pass this time." },
+      { "speaker": "Neo", "en": "Huh?" },
+      { "speaker": "Rasca", "en": "Oh, don't get me wrong. I'm not giving up my spot just to be considerate.\nIt's because I want to do a Ride with the team.\nI'm not really interested in a solo stage." },
+      { "speaker": "Neo", "en": "But I'm sure it'll be fun if you do it, you know?" },
+      { "speaker": "Rasca", "en": "Then you guys can just enjoy it twice as much on my behalf." },
+      { "speaker": "Neo", "en": "……I see. Yeah! Got it!" },
+      { "speaker": "Conductor", "en": "(I knew it.)\n(Rasca has started relying on everyone.)\n(But on the flip side, he's become a bit too dependent on UPbeats!)\n(If this keeps up, Rasca's growth will……)" },
+      { "speaker": "Rasca", "en": "Hm? What's wrong, Conductor?" },
+      { "speaker": "Conductor", "en": "No, it's nothing." },
+      { "speaker": "Narration", "en": "[Location: Venue Backstage Hallway]" },
+      { "speaker": "Conductor", "en": "(What should I do……)\n(UPbeats! is doing really well right now.)\n(If I say the wrong thing and ruin the momentum...)" },
+      { "speaker": "Unknown", "en": "Um, excuse me. You're the Conductor of Studio Radia, right?" },
+      { "speaker": "Conductor", "en": "Yes. What can I do for you?" },
+      { "speaker": "Unknown", "en": "Actually, I have an urgent favor to ask of you…" },
+      { "speaker": "Narration", "en": "[Location: Studio Radia Lounge]" },
+      { "speaker": "Rasca", "en": "An offer for me from GLORIERA?" }
     ]
   },
   {
@@ -217,90 +62,193 @@
     "location": "Studio Radia Lounge",
     "image": "",
     "lines": [
-      {
-        "speaker": "Rasca",
-        "en": "An offer for me from GLORIERA?\nNot for UPbeats!?"
-      },
-      {
-        "speaker": "Conductor",
-        "en": "Yes, it's an offer exclusively for you, Rasca."
-      },
-      {
-        "speaker": "Hugh",
-        "en": "Ahhyo. GLORIERA is a huge luxury brand, right?\nGetting an offer from them... that's amazing, Rasca."
-      },
-      {
-        "speaker": "Rasca",
-        "en": "Well, I guess so..."
-      },
-      {
-        "speaker": "Didi",
-        "en": "So, what kind of job is it? Spill the details!"
-      },
-      {
-        "speaker": "Conductor",
-        "en": "You'll be a runway model for the Luminous Collection."
-      },
-      {
-        "speaker": "Didi",
-        "en": "The Luminous Collection!?\nIsn't that the showcase where fashion brands from across the Spark Archipelago and all over the world gather!?"
-      },
-      {
-        "speaker": "Ranka",
-        "en": "Whoa, easy on the exposition dump, Didi~."
-      },
-      {
-        "speaker": "Didi",
-        "en": "It's the first LumiColle since the Conductor came to Luminastea, right?\nMoments like this practically beg for my magnificent explanation!"
-      },
-      {
-        "speaker": "Ranka",
-        "en": "Hehe, well, to add to that, it's a super prestigious collection, you know~.\nRiders do sometimes get picked as guest models, though it's usually teams that already do modeling work~.\nEven so, for you to get chosen, Rasca, that's amazing~."
-      },
-      {
-        "speaker": "Rasca",
-        "en": "Yeah, maybe so, but...\nNo, it's just... I wish we could've taken it together as UPbeats!...\nDoing it alone feels a little lonely, I guess..."
-      },
-      {
-        "speaker": "Didi",
-        "en": "Your hard work paid off, Rasca."
-      },
-      {
-        "speaker": "Rasca",
-        "en": "What do you mean?"
-      },
-      {
-        "speaker": "Didi",
-        "en": "Isn't it obvious? Out of all of us, you were the one they picked.\nI'm happy that all the effort you've put in is finally being recognized.\nAfter all, we can always count on you, Rasca!"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "You can count on me..."
-      },
-      {
-        "speaker": "Conductor",
-        "en": "(I'm sure he's not even doing it on purpose, but Didi is ridiculously good at buttering Rasca up...)\n(Rasca has learned to rely on his teammates, sure. Still, he loves being needed himself, too...)"
-      },
-      {
-        "speaker": "Didi",
-        "en": "Rasca, could I count on you one more time?\nI really want you to make LumiColle a huge success!\nIf you do, even more people will get to know UPbeats!"
-      },
-      {
-        "speaker": "Neo",
-        "en": "Yeah, I think so too. Come on Rasca, will you do it for us?"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "Man, you guys are such a handful."
-      },
-      {
-        "speaker": "Conductor",
-        "en": "(Rasca looks really happy...)"
-      },
-      {
-        "speaker": "Rasca",
-        "en": "OK, Conductor. I'll gladly take the offer.\nI'll make sure to blow past everyone's expectations."
-      }
+      { "speaker": "Rasca", "en": "An offer for me from GLORIERA?\nNot for UPbeats!?" },
+      { "speaker": "Conductor", "en": "Yes, it's an offer exclusively for you, Rasca." },
+      { "speaker": "Hugh", "en": "Ahhyo. GLORIERA is a huge luxury brand, right?\nGetting an offer from them... that's amazing, Rasca." },
+      { "speaker": "Rasca", "en": "Well, I guess so..." },
+      { "speaker": "Didi", "en": "So, what kind of job is it? Spill the details!" },
+      { "speaker": "Conductor", "en": "You'll be a runway model for the Luminous Collection." },
+      { "speaker": "Didi", "en": "The Luminous Collection!?\nIsn't that the showcase where fashion brands from across the Spark Archipelago and all over the world gather!?" },
+      { "speaker": "Ranka", "en": "Whoa, easy on the exposition dump, Didi~." },
+      { "speaker": "Didi", "en": "It's the first LumiColle since the Conductor came to Luminastea, right?\nMoments like this practically beg for my magnificent explanation!" },
+      { "speaker": "Ranka", "en": "Hehe, well, to add to that, it's a super prestigious collection, you know~.\nRiders do sometimes get picked as guest models, though it's usually teams that already do modeling work~.\nEven so, for you to get chosen, Rasca, that's amazing~." },
+      { "speaker": "Rasca", "en": "Yeah, maybe so, but...\nNo, it's just... I wish we could've taken it together as UPbeats!...\nDoing it alone feels a little lonely, I guess..." },
+      { "speaker": "Didi", "en": "Your hard work paid off, Rasca." },
+      { "speaker": "Rasca", "en": "What do you mean?" },
+      { "speaker": "Didi", "en": "Isn't it obvious? Out of all of us, you were the one they picked.\nI'm happy that all the effort you've put in is finally being recognized.\nAfter all, we can always count on you, Rasca!" },
+      { "speaker": "Rasca", "en": "You can count on me..." },
+      { "speaker": "Conductor", "en": "(I'm sure he's not even doing it on purpose, but Didi is ridiculously good at buttering Rasca up...)\n(Rasca has learned to rely on his teammates, sure. Still, he loves being needed himself, too...)" },
+      { "speaker": "Didi", "en": "Rasca, could I count on you one more time?\nI really want you to make LumiColle a huge success!\nIf you do, even more people will get to know UPbeats!" },
+      { "speaker": "Neo", "en": "Yeah, I think so too. Come on Rasca, will you do it for us?" },
+      { "speaker": "Rasca", "en": "Man, you guys are such a handful." },
+      { "speaker": "Conductor", "en": "(Rasca looks really happy...)" },
+      { "speaker": "Rasca", "en": "OK, Conductor. I'll gladly take the offer.\nI'll make sure to blow past everyone's expectations." }
+    ]
+  },
+  {
+    "title": "Episode 3: Assembling Surasura!",
+    "time": "",
+    "location": "Venue Waiting Room",
+    "image": "",
+    "lines": [
+      { "speaker": "Unknown", "en": "Rasca Moncrief-san. Thank you so much for accepting this offer!" },
+      { "speaker": "Rasca", "en": "Not at all, thank you for choosing me, Tobu-san." },
+      { "speaker": "Tobu", "en": "Huh?! You know who I am?" },
+      { "speaker": "Rasca", "en": "Yes. You were in charge of GLORIERA's LumiColle last year too, right?" },
+      { "speaker": "Tobu", "en": "To think you actually knew about me..." },
+      { "speaker": "Rasca", "en": "Of course I do." },
+      { "speaker": "Tobu", "en": "Thank you very much. Asking Rasca-san really was the right call!" },
+      { "speaker": "Conductor", "en": "(Looks like staying up late studying LumiColle yesterday is already paying off...)" },
+      { "speaker": "Tobu", "en": "Well then, to get straight to the point, let me walk you through the details." },
+      { "speaker": "Rasca", "en": "Yes. Please go ahead." },
+      { "speaker": "Tobu", "en": "Every year at LumiColle, GLORIERA invites Spark Riders as guests, and...\nThis time, including you, Rasca-san, we are planning a joint stage for three people." },
+      { "speaker": "Rasca", "en": "Three of us this year, huh. Usually it's a solo or a pair, so this feels really fresh.\nWith three people, if we put together a formation tailored to LumiColle's theme this season that brings out each person's individuality...\nOh! I'm sorry. I got lost in thought." },
+      { "speaker": "Tobu", "en": "Um, could it be that you've even checked out the past LumiColles?" },
+      { "speaker": "Rasca", "en": "Yes! GLORIERA's direction is wonderful every single time!\nYou always meet the organizers' expectations without compromising your own vision. It's really been a great reference for me." },
+      { "speaker": "Tobu", "en": "Hahaha. Hearing that kind of praise makes me a little embarrassed.\nStill, we really appreciate it. Actually, there's something regarding the direction that I'd like to consult you about, Rasca-san." },
+      { "speaker": "Rasca", "en": "Huh?" },
+      { "speaker": "Tobu", "en": "You praised us for it, Rasca-san, but I feel like GLORIERA's direction has been missing something." },
+      { "speaker": "Rasca", "en": "And that is...?" },
+      { "speaker": "Tobu", "en": "The models' individuality.\nWe may have been able to show what the organizers wanted and what we ourselves wanted to present.\nHowever, in a way, we ended up forcing that on all the models." },
+      { "speaker": "Rasca", "en": "Ah..." },
+      { "speaker": "Tobu", "en": "\"GLORIERA should be like this. Therefore, there's no need to add any elements outside of that.\"\nThinking like that, we didn't listen to the models' opinions...\nIf we had brought out more of the models' individuality, it would have made for a much more captivating show.\nHowever, we don't know how to do that.\nI suppose this is the price we're paying for forcing our own direction on them up until now." },
+      { "speaker": "Rasca", "en": "...Tobu-san." },
+      { "speaker": "Tobu", "en": "However, UPbeats! is different.\nA Spark Ride where each person's individuality is fully brought to life.\nThat is solely thanks to the talent of Rasca-san, who handles the direction.\nWould you be willing to lend us your strength?" },
+      { "speaker": "Rasca", "en": "That's..." },
+      { "speaker": "Tobu", "en": "Yes. We would like to entrust the direction of this joint stage to you, Rasca-san!" },
+      { "speaker": "Rasca", "en": "...!" },
+      { "speaker": "Tobu", "en": "Conductor-san. I understand you may have scheduling conflicts and such, but would you be willing to take this on?" },
+      { "speaker": "Conductor", "en": "Well, let's see... It depends on how Rasca feels about it—" },
+      { "speaker": "Rasca", "en": "Please, let me do it!" },
+      { "speaker": "Tobu", "en": "Thank you very much! Of course, we will also support you with everything we've got!" },
+      { "speaker": "Conductor", "en": "Are you sure about this, Rasca?\nDirecting outside of the usual UPbeats! is..." },
+      { "speaker": "Rasca", "en": "Don't worry about it. If it comes down to it, I'll make it work." },
+      { "speaker": "Conductor", "en": "(That's not really what I meant, though...)" },
+      { "speaker": "Tobu", "en": "How reliable! Truly, thank you so much!" },
+      { "speaker": "Rasca", "en": "Please don't worry about it. By the way, where are the other riders...?" },
+      { "speaker": "Unknown", "en": "Hmm! This feels quite different from the usual Spark Ride..." },
+      { "speaker": "Rasca", "en": "Hm?" },
+      { "speaker": "Nicolas", "en": "It looks like it'll be hard to convey my love the usual way." },
+      { "speaker": "Rasca", "en": "Is that...?" },
+      { "speaker": "Nicolas", "en": "But that's exactly what makes it worth doing!\nAt LumiColle, I'll show them my love with all my heart and soul!\nOh?" },
+      { "speaker": "Rasca & Nicolas", "en": "............." },
+      { "speaker": "Nicolas", "en": "Oh! Isn't that Rasca!" },
+      { "speaker": "Rasca", "en": "Ugh!" },
+      { "speaker": "Nicolas", "en": "What are you doing in a place like this? Don't tell me you've been missing my love?" },
+      { "speaker": "Rasca", "en": "Like hell I have! Let go of me, Nicolas!" },
+      { "speaker": "Conductor", "en": "Do you two get along well?" },
+      { "speaker": "Nicolas", "en": "Oh! The Conductor is here too!\nRasca and I overlapped during our time at Sparkle Academia.\nSince we were senpai and kouhai, we didn't have many chances to interact, though!" },
+      { "speaker": "Conductor", "en": "You two certainly seem close for barely having interacted." },
+      { "speaker": "Nicolas", "en": "Of course, because we had such an unexpectedly wonderful encounter." },
+      { "speaker": "Conductor", "en": "(Does that mean Nicolas likes Rasca?)" },
+      { "speaker": "Rasca", "en": "Sigh... I'm finally free.\nI see. So Nicolas is a model for GLORIERA." },
+      { "speaker": "Nicolas", "en": "That's right! Which means Rasca is too?" },
+      { "speaker": "Rasca", "en": "Yeah. Me too." },
+      { "speaker": "Nicolas", "en": "Wonderful!" },
+      { "speaker": "Unknown", "en": "Good grief... It seems to be quite noisy in here. Is something the matter, Nicolas-sama?" },
+      { "speaker": "Sous", "en": "Oh?" },
+      { "speaker": "Rasca", "en": "Huh?" },
+      { "speaker": "Sous", "en": "Well, well, Rasca-sama. And you too, my lovely one.\nWhat a pleasant coincidence to meet you in a place like this." },
+      { "speaker": "Rasca", "en": "Could it be that the other model is...?" },
+      { "speaker": "Sous", "en": "Hmm...\nPutting two and two together... I see now.\nThat is correct. I am also a model for GLORIERA.\nHehehe. Do try not to shut your eyes out of sheer astonishment." },
+      { "speaker": "Rasca", "en": "No, if you're surprised, you'd normally open your eyes wide, wouldn't you?" },
+      { "speaker": "Sous", "en": "Oh?\n............" },
+      { "speaker": "Conductor", "en": "(I wonder what's wrong with Sous? He's staring at Rasca so seriously...)" },
+      { "speaker": "Rasca", "en": "Wh-What is it?" },
+      { "speaker": "Sous", "en": "Rasca-sama, I may not look like it, but I actually suffer from stage fright..." },
+      { "speaker": "Rasca", "en": "You really don't look like it, though?" },
+      { "speaker": "Sous", "en": "People say you are what you look like, don't they?" },
+      { "speaker": "Rasca", "en": "If you're going to say that, then you're definitely not as you appear." },
+      { "speaker": "Sous", "en": "Very nice. You have a talent for being the tsukkomi, Rasca-sama." },
+      { "speaker": "Rasca", "en": "Huh?" },
+      { "speaker": "Sous", "en": "However, I'm not that easy to please.\nI wonder if you can truly deliver a retort that satisfies me, Rasca-sama?" },
+      { "speaker": "Rasca", "en": "Why are you assuming I even want to do it?" },
+      { "speaker": "Sous", "en": "...Wonderful.\nSuch a spot-on retort. A sense of exhilaration I've never been able to experience before..." },
+      { "speaker": "Nicolas", "en": "Oh! Amazing, Rasca! It's rare to see Sous looking so happy!\nThis must be the power of your love at work, too." },
+      { "speaker": "Rasca", "en": "I didn't even do anything!" },
+      { "speaker": "Sous", "en": "That is not the case at all.\nI'm so overjoyed, I feel like I might just regress back to my childhood.\nThough I don't actually have a childhood." },
+      { "speaker": "Rasca", "en": "..." },
+      { "speaker": "Sous", "en": "If it's us, we can definitely aim for it.\nThe major comedy event held in Luminastea, the Smile Grand Prix...\nTaking the crown at the one and only SmiGra." },
+      { "speaker": "Rasca", "en": "No, I'm not aiming for that." },
+      { "speaker": "Sous", "en": "In that case, what shall we do for our team name?" },
+      { "speaker": "Rasca", "en": "Listen to me." },
+      { "speaker": "Sous", "en": "Myself, Rasca-sama, and Nicolas-sama. Using syllables from each of our names: \"Su\" (from Sous), \"RaSu\" (from Rasca), and \"Ra\" (from Nicolas)." },
+      { "speaker": "Narration", "en": "(TL Note: It’s a pun using the Japanese phonetic reading of the three names: スー [Sū] from Sous, ラス [Rasu] from Rasca, and ラ [Ra] from Nicolas.)" },
+      { "speaker": "Sous", "en": "Shall we go with \"Surasura\"?" },
+      { "speaker": "Rasca", "en": "Do you mind not sandwiching me in the middle?" },
+      { "speaker": "Sous", "en": "Ah... wonderful... I give thanks to Gloriera-sama for granting me such happiness..." },
+      { "speaker": "Nicolas", "en": "Oh! You're letting me in too! I've definitely received your love, Sous!" },
+      { "speaker": "Sous", "en": "Thank you very much, Nicolas-sama. I knew you would say that." },
+      { "speaker": "Rasca", "en": "............\nHey, Conductor. I told you before, didn't I?\n\"Don't worry. If it comes down to it, I'll make it work\"... something like that." },
+      { "speaker": "Conductor", "en": "You did say that." },
+      { "speaker": "Rasca", "en": "On second thought... maybe you should worry about me." }
+    ]
+  },
+  {
+    "title": "Episode 4: You Can Just Leave It to Me",
+    "time": "",
+    "location": "Venue Waiting Room / SIKR Fitting Room / LumiColle Runway",
+    "image": "",
+    "lines": [
+      { "speaker": "Sous", "en": "Now then, starting right now...\nLet us hold the 1st Sous' Smooth Material-Creation Meeting." },
+      { "speaker": "Rasca", "en": "Don't you think there's something else we should be doing before that?" },
+      { "speaker": "Sous", "en": "Fufu. It is just as you say.\nIn that case, let us leave the material creation until after we finish discussing that matter." },
+      { "speaker": "Rasca", "en": "I'm definitely not doing it..." },
+      { "speaker": "Nicolas", "en": "What's really important, after all, is the presentation.\nThe meaning behind why we, Spark Riders, were chosen for LumiColle. What is expected of us.\nIt is precisely by responding to that love that the best results are born!" },
+      { "speaker": "Rasca", "en": "The meaning behind Spark Riders being chosen, huh? But it's not like we can actually go for a ride, right?" },
+      { "speaker": "Nicolas", "en": "I know. But what's important is our mindset.\nMost of the people going up on stage this time are professional models.\nEven if we try to imitate them with some half-baked, hastily learned skills, it won't lead to good results, right?" },
+      { "speaker": "Rasca", "en": "Well, I guess that's true..." },
+      { "speaker": "Nicolas", "en": "So, let's put on a show in our own way!" },
+      { "speaker": "Rasca", "en": "I get the general direction, but what kind of approach do you actually plan to take?" },
+      { "speaker": "Nicolas", "en": "I have no idea!\nUnfortunately, I'm not very good at stage direction!\nI usually just leave almost all of it up to Lisse!" },
+      { "speaker": "Sous", "en": "I am embarrassed to admit it, but I am the same." },
+      { "speaker": "Rasca", "en": "Seriously...?\nThen, is it okay if I decide everything on my own?" },
+      { "speaker": "Nicolas", "en": "Wouldn't that be putting far too much of a burden on Rasca?" },
+      { "speaker": "Sous", "en": "Indeed. There is a vast difference between \"cannot do it\" and \"choose not to do it.\"\nWhat if we also share our ideas and have Rasca-sama look them over?" },
+      { "speaker": "Rasca", "en": "No, it's fine. You can just leave it to me.\n(I've barely ever interacted with either Nicolas or Sous.)\n(With a relationship like that, there's no way I can trust those two.)\n(Because I know all too well how it feels to get your hopes up only to be betrayed...)" },
+      { "speaker": "Nicolas", "en": "...Hmm." },
+      { "speaker": "Rasca", "en": "What's wrong, Nicolas?" },
+      { "speaker": "Nicolas", "en": "No, it's nothing.\nIn that case, I'll put my complete trust in Rasca!\nThat being said, I'd feel bad doing nothing.\nSous, let's look into what kind of staging the other brands are planning, and what kind of outfits they'll be wearing on stage...\nLet's go check that out." },
+      { "speaker": "Sous", "en": "Leave what one is good at to the one who excels at it. In that case, I shall do my best in my own area of expertise as well." },
+      { "speaker": "Nicolas", "en": "Rasca, if there's any other information you need, tell me right away.\nWith my love, I'll fulfill every single one of your wishes!" },
+      { "speaker": "Rasca", "en": "Oh, yeah... Thank you." },
+      { "speaker": "Nicolas & Sous", "en": "…" },
+      { "speaker": "Narration", "en": "[Location: SIKR Fitting Room]" },
+      { "speaker": "Rasca", "en": "I see. There are quite a lot of different clothes here.\nIt seems like we can choose whatever outfits we like from these, but isn't this a bit too much?" },
+      { "speaker": "Conductor", "en": "(Rasca's attitude just now... wasn't very good...)\n(For better or worse, Rasca draws a clear line between insiders and outsiders.)\n(What should I do? I wonder if I should say something...)" },
+      { "speaker": "Rasca", "en": "Alright, we're done checking the outfits. Let's go check out the stage next." },
+      { "speaker": "Conductor", "en": "...Yes. Let's do that." },
+      { "speaker": "Narration", "en": "[Location: LumiColle Runway]" },
+      { "speaker": "Rasca", "en": "Mhm, mhm. So this is what the stage looks like.\nCompared to a regular stage, the lighting is really unique.\nIn that case, if we make use of it..." },
+      { "speaker": "Conductor", "en": "Um, Rasca..." },
+      { "speaker": "Rasca", "en": "What's wrong, Conductor?" },
+      { "speaker": "Conductor", "en": "Do you feel like you won't be able to get along well with Nicolas and Sous?" },
+      { "speaker": "Rasca", "en": "...\nSorry, I know very well that my attitude earlier wasn't great...\nNeither Nicolas nor Sous are a bad guy... No, I think they're actually really good people.\nBut... I'm scared..." },
+      { "speaker": "Conductor", "en": "Scared?" },
+      { "speaker": "Rasca", "en": "Remember when I told you about how my parents didn't come to my sports day when I was a kid?\nMy sports day just happened to fall on the same day as my older sister's piano competition.\nThey told me, \"Don't worry, Mom and Dad will split up. One will go to your sister's competition and the other to your sports day,\" but...\nI told them, \"I want you to go help my sister.\"\nAnd then, at the sports day without my parents, I realized that I was actually lonely.\nThat's when I thought...\nIt's better not to expect anything from the start. Because if you don't expect anything, you won't get hurt...\nEver since then, I stopped expecting anything from anyone.\nThe only exceptions are Conductor and the members of UPbeats!\nBecause they won't betray me..." },
+      { "speaker": "Conductor", "en": "(\"They,\" huh...)\n(For Rasca, his circle of trust must be really small...)\n(That's precisely why he depends on UPbeats!.)\n(But if things stay like this, it's dangerous.)\n(If something happens and UPbeats! can't live up to Rasca's expectations...)\n(It'll leave a huge, irreparable wound on Rasca's heart.)" },
+      { "speaker": "Rasca", "en": "Well, don't look so worried.\nLumiColle will be over in no time.\nIf it's just a one-time stage, I'll easily make it a success.\nNow then, since I'm done checking the stage, I'll head back for a bit..." },
+      { "speaker": "Unknown", "en": "Oh my? Isn't that Rasca Moncrief?" },
+      { "speaker": "Rasca", "en": "Huh? Laughta?" },
+      { "speaker": "Laughta", "en": "I never thought I'd run into you in a place like this." },
+      { "speaker": "Conductor", "en": "(As usual, Laughta acts a bit like a senior in front of the UPbeats! members...)" },
+      { "speaker": "Rasca", "en": "What are you doing here?" },
+      { "speaker": "Laughta", "en": "Well, you see, a friend of mine is actually participating in LumiColle.\nThey said they're bad at coming up with staging ideas and asked me to help, but...\nIt seems I was a bit too late. They told me they found someone reliable, so everything's fine." },
+      { "speaker": "Rasca", "en": "How should I put it... talk about bad timing, huh...\nDon't hate that friend too much, okay?" },
+      { "speaker": "Laughta", "en": "Hm?" },
+      { "speaker": "Rasca", "en": "I mean, right?\nThey called you over, you came ready to live up to their expectations, and then they tell you they don't need you...\nIsn't that basically like being betrayed?" },
+      { "speaker": "Laughta", "en": "Hahaha. You don't need to worry about that.\nThere's no way I'd end up hating them over something like this.\nI got a proper apology, so that's good enough for me." },
+      { "speaker": "Rasca", "en": "Is that all?" },
+      { "speaker": "Laughta", "en": "That's just how it is.\nIt's my creed, you see. If I'm going to like someone, I've decided to like them, flaws and all.\nSo something like this isn't going to make me hate them." },
+      { "speaker": "Rasca", "en": "Like someone, flaws and all...\nYou're strong, Laughta." },
+      { "speaker": "Laughta", "en": "Of course. After all, I'm a genius." },
+      { "speaker": "Rasca", "en": "Yeah... I think so too." },
+      { "speaker": "Laughta", "en": "Well, I've got no more business here, so I think I'll be heading out soon.\nStill, I'm planning to come watch on the day of LumiColle, so I'm looking forward to seeing you on stage then.\nPlease make sure to let everyone know just how great GLORIERA is." },
+      { "speaker": "Rasca", "en": "Yeah. Leave it to me." },
+      { "speaker": "Laughta", "en": "That's a great answer. Well then..." },
+      { "speaker": "Rasca", "en": "Still, who is this friend of Laughta's?\nMaybe a model from another brand?\nActually, wait a second." },
+      { "speaker": "Conductor", "en": "What's wrong?" },
+      { "speaker": "Rasca", "en": "How does Laughta know that I'm going to be a fashion model for GLORIERA?\nCould it be that Laughta's friend is…\nNo, I shouldn't dwell on this any further.\nSince I can't find an answer, what I need to prioritize is directing the actual performance.\n............\nIf you're going to come to like someone, you have to love them flaws and all, huh.\nI don't have that kind of courage......." }
     ]
   }
 ]
