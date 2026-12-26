@@ -51,6 +51,20 @@
     ]
   },
   {
+    "id": "canvas-of-beginnings-neo",
+    "title": "Canvas of Beginnings (Neo)",
+    "category": "Sparkrider Memory",
+    "unit": "UpBeats!",
+    "characters": ["Neo"],
+    "banner": "img/banners/canvas-of-beginnings-neo.webp",
+    "file": "chapters/canvas-of-beginnings-neo.json",
+    "isLatest": false,
+    "chapters": [
+      "Episode 1: If I'm With You!",
+      "Episode 2: A Toy Box of Light"
+    ]
+  },
+  {
     "id": "newcomer-fest",
     "title": "Newcomer Fest",
     "category": "Event",
