@@ -73,7 +73,7 @@
     "characters": ["Didi"],
     "banner": "img/banners/canvas-of-beginnings-didi.webp",
     "file": "chapters/canvas-of-beginnings-didi.json",
-    "isLatest": true,
+    "isLatest": false,
     "chapters": [
       "Episode 1: That's such a great deal!",
       "Episode 2: Sparkling Illumination"
