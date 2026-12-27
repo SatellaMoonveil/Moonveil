@@ -66,6 +66,20 @@
     ]
   },
   {
+    "id": "canvas-of-beginnings-didi",
+    "title": "Canvas of Beginnings (Didi)",
+    "category": "Sparkrider Memory",
+    "unit": "UpBeats!",
+    "characters": ["Didi"],
+    "banner": "img/banners/canvas-of-beginnings-didi.webp",
+    "file": "chapters/canvas-of-beginnings-didi.json",
+    "isLatest": true,
+    "chapters": [
+      "Episode 1: That's such a great deal!",
+      "Episode 2: Sparkling Illumination"
+    ]
+  },
+  {
     "id": "newcomer-fest",
     "title": "Newcomer Fest",
     "category": "Event",
