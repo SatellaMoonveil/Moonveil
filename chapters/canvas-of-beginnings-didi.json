@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Episode 1: That's such a great deal!",
+    "time": "",
+    "location": "Inside Film Park",
+    "image": "",
+    "lines": [
+      { "speaker": "Didi", "en": "Hyaaaaa!!\nHah! Hah! Hah! That's scary! The haunted house is way too scary!!" },
+      { "speaker": "Conductor", "en": "Are you okay?" },
+      { "speaker": "Didi", "en": "I'm barely hanging in there! I barely made it out!" },
+      { "speaker": "Conductor", "en": "...You don't look okay, though!" },
+      { "speaker": "Didi", "en": "Ugh!\nI really wanted to inspect all the attractions properly and make Film Park's farewell ride a huge success...\nNo, this won't do. I need to check it one more time... Just... pull it together and check it..." },
+      { "speaker": "Conductor", "en": "Let's rest a little longer." },
+      { "speaker": "Didi", "en": "Mhm... Thanks, I'd really appreciate that.\nHaunted houses are seriously terrifying.\nActually, how are you so calm, Conductor?" },
+      { "speaker": "Conductor", "en": "I was so busy watching you, Didi, that I didn't even have time to be scared." },
+      { "speaker": "Didi", "en": "Huh? Really?\nSo the more scared I get, the less scared you have to be, Conductor!\nWhat a great deal!\nAlright! It's decided, then! Time to give it another shot!" },
+      { "speaker": "Conductor", "en": "You shouldn't push yourself too hard..." },
+      { "speaker": "Didi", "en": "No, I can't give up! I need to inspect everything carefully to make sure we have the per-fect farewell ride!\nSo I can't run away from the haunted house!\nDon't worry, Conductor. If you start getting scared, tell me right away!\nI'll be extra scared for your sake too!\nThough, I do have just one favor to ask...\nDon't leave my side! If we get separated, I'll probably start crying and screaming!\nThat would be super embarrassing.\nBecause I want to look cool in front of you, Conductor." }
+    ]
+  },
+  {
+    "title": "Episode 2: Sparkling Illumination",
+    "time": "",
+    "location": "Inside Film Park",
+    "image": "",
+    "lines": [
+      { "speaker": "Narration", "en": "(Night falls)" },
+      { "speaker": "Didi", "en": "The farewell ride was a huge success!\nI'm sure everyone will want to come back to Film Park again after that!\nUncle Thrift said he definitely wants to thank us later.\nThe parade is about to start soon, right?\nSounds like Uncle will come find us once it's over.\nSo let's wait here for a bit until the parade starts!" },
+      { "speaker": "Conductor", "en": "Until the parade starts?" },
+      { "speaker": "Didi", "en": "Yeah! I want to watch it with everyone!\nSo, what do you think, Conductor? The illuminations are really pretty, aren't they?" },
+      { "speaker": "Conductor", "en": "Yes, they're beautiful!" },
+      { "speaker": "Didi", "en": "Heh, right?\nFilm Park is really amazing for putting on something this wonderful!\nBy the way...\nHow did my ride look today, Conductor?" },
+      { "speaker": "Conductor", "en": "You looked really cool." },
+      { "speaker": "Didi", "en": "Really?!\nThat's right, I am cool!\nBut there's a really good reason why!\nAnd that reason is...\nUh... That reason is...\n...\nNo way! Chickening out right now would be so uncool!\nSpirit—check! Determination—check! Time for the grand declaration!\nThe reason I'm cool is because I have people supporting me.\nAnd I try my hardest to look cool because I want to be a Rider that you and everyone in UPbeats! can be proud of, Conductor.\nSo I'm going to keep being cool from now on!\nJust like these illuminations, I'll keep shining bright for you, so look forward to it!" }
+    ]
+  }
+]
