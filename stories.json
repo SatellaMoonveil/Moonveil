@@ -19,7 +19,7 @@
       "Episode 7"
     ]
   },
-  {
+{
     "id": "the-perfect-prince",
     "title": "The Perfect Prince",
     "category": "Sparkrider Memory",
@@ -29,7 +29,8 @@
     "file": "chapters/the-perfect-prince.json",
     "isLatest": false,
     "chapters": [
-      "Episode 1: Just as I Am"
+      "Episode 1: Just as I Am",
+      "Episode 2: This Too Is Me"
     ]
   },
   {
