@@ -1,5 +1,30 @@
 [
   {
+    "id": "main-prologue",
+    "title": "Main Prologue",
+    "category": "Main Story",
+    "unit": "All Units",
+    "units": ["UpBeats!", "Midveil", "Endelore", "aMazINC"],
+    "characters": [
+      "Neo", "Didi", "Hugh", "Rasca", "Ranka",
+      "Elie", "El", "Rent", "Ash",
+      "Lisse", "Nicolas", "Sous", "Chan",
+      "Laughta", "Shu", "Noah",
+      "Rutie", "Maeka"
+    ],
+    "banner": "img/banners/main-prologue.webp",
+    "file": "chapters/main-prologue.json",
+    "isLatest": false,
+    "chapters": [
+      "Episode 0: The Beginning of Dreams and Hope",
+      "Episode 1: The Entrusted One",
+      "Episode 2: My Dream",
+      "Episode 3: The Watchmaker Enters the Illusion",
+      "Episode 4: Where is the Person You Seek?",
+      "Episode 5: Toward a Worthy Me"
+    ]
+  },
+  {
     "id": "elie-mini-stories",
     "title": "Elie's Mini Stories",
     "category": "Sparkrider Personal",
